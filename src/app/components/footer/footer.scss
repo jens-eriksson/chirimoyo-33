@@ -1,7 +1,7 @@
 .contact-section {
   padding: 3rem 2rem;
-  background-color: var(--secondary-color);
-  border-top: 2px solid var(--border-color);
+  background: linear-gradient(to bottom, var(--background-color) 0%, var(--card-bg) 100%);
+  border-top: 1px solid var(--border-color);
 }
 
 .footer-content {

@@ -19,10 +19,10 @@
   
   .dropdown-toggle {
     width: 100%;
-    padding: 1rem;
-    background-color: var(--white);
+    padding: 1rem 1.25rem;
+    background-color: var(--card-bg);
     border: 2px solid var(--border-color);
-    border-radius: 8px;
+    border-radius: 12px;
     font-size: 1rem;
     font-weight: 600;
     color: var(--text-color);
@@ -30,7 +30,8 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
-    transition: all 0.2s;
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: var(--shadow-sm);
     
     &:hover {
       border-color: var(--primary-color);
@@ -51,10 +52,10 @@
     top: calc(100% + 0.5rem);
     left: 0;
     right: 0;
-    background-color: var(--white);
-    border: 2px solid var(--border-color);
-    border-radius: 8px;
-    box-shadow: 0 4px 12px var(--shadow);
+    background-color: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    box-shadow: var(--shadow-lg);
     z-index: 100;
     overflow: hidden;
     animation: slideDown 0.2s ease-out;
@@ -73,7 +74,7 @@
   
   .dropdown-item {
     width: 100%;
-    padding: 1rem;
+    padding: 1rem 1.25rem;
     background: transparent;
     border: none;
     border-bottom: 1px solid var(--border-color);
@@ -82,7 +83,7 @@
     font-weight: 500;
     color: var(--text-color);
     cursor: pointer;
-    transition: background-color 0.2s;
+    transition: all 0.2s ease;
     
     &:last-child {
       border-bottom: none;
@@ -90,12 +91,14 @@
     
     &:hover {
       background-color: var(--hover-bg);
+      padding-left: 1.5rem;
     }
     
     &.active {
-      background-color: var(--hover-bg);
+      background-color: rgba(245, 158, 11, 0.1);
       color: var(--primary-color);
       font-weight: 600;
+      border-left: 3px solid var(--primary-color);
     }
   }
 }
