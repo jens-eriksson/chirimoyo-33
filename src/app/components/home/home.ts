@@ -1,35 +1,26 @@
-import { Component } from '@angular/core';
+import { Component, inject, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterLink } from '@angular/router';
-import { PropertyGallery } from '../property-gallery/property-gallery';
+import { Photos } from '../photos/photos';
+import { Features } from '../features/features';
+import { Map } from '../map/map';
+import { Description } from '../description/description';
+import { Footer } from '../footer/footer';
+import { FeaturesService, Feature } from '../../services/features';
 
 @Component({
   selector: 'app-home',
-  imports: [CommonModule, RouterLink, PropertyGallery],
+  imports: [CommonModule, Photos, Features, Map, Description, Footer],
   templateUrl: './home.html',
   styleUrl: './home.scss'
 })
-export class Home {
-  features = [
-    {
-      icon: '🌞',
-      title: 'Soligt läge',
-      description: 'Njut av det vackra spanska solskenet året runt'
-    },
-    {
-      icon: '🏡',
-      title: 'Rymligt & Bekvämt',
-      description: 'Moderna bekvmligheter med traditionell spansk charm'
-    },
-    {
-      icon: '📍',
-      title: 'Toppenläge',
-      description: 'Nära lokala attraktioner och bekvämligheter'
-    },
-    {
-      icon: '⭐',
-      title: 'Högt Betyg',
-      description: 'Älskad av gäster från hela världen'
-    }
-  ];
+export class Home implements OnInit {
+  featuresService = inject(FeaturesService);
+  features: Feature[] = [];
+
+  ngOnInit() {
+    this.featuresService.getFeatures().subscribe(features => {
+      this.features = features;
+    });
+  }
 }

@@ -1,0 +1,107 @@
+<div class="images-management">
+  @if (uploadError) {
+    <div class="error-message">{{ uploadError }}</div>
+  }
+  @if (uploadSuccess) {
+    <div class="success-message">{{ uploadSuccess }}</div>
+  }
+
+  @if (loadingImages) {
+    <div class="loading-container">
+      <span class="loading"></span>
+      <p>Laddar bilder...</p>
+    </div>
+  }
+
+  @if (!loadingImages) {
+    <div class="images-gallery">
+      <div class="gallery-section">
+        <div class="gallery-header">
+          <h3>Fastighetsbilder ({{ photos.length }})</h3>
+          <div class="file-upload">
+            <input 
+              type="file" 
+              id="photos-upload" 
+              multiple 
+              accept=".webp,.jpg,.jpeg,.png"
+              (change)="onPhotosSelected($event)"
+              #photosInput>
+            <label for="photos-upload" class="btn-add">
+              + Lägg till
+            </label>
+            @if (uploadingPhotos) {
+              <span class="loading"></span>
+            }
+          </div>
+        </div>
+        @if (photos.length === 0) {
+          <p class="no-images">Inga bilder uppladdade än</p>
+        } @else {
+          <div class="image-grid">
+            @for (photo of photos; track photo.path) {
+              <div class="image-card">
+                <img [src]="photo.url" [alt]="photo.name">
+                <button 
+                  class="btn-delete-overlay" 
+                  (click)="deleteImage(photo.path, 'photos')"
+                  [disabled]="deletingImage"
+                  title="Radera">
+                  <span class="material-symbols-outlined">delete</span>
+                </button>
+              </div>
+            }
+          </div>
+        }
+      </div>
+
+      <div class="gallery-section">
+        <div class="gallery-header">
+          <h3>Planlösningar ({{ floorPlans.length }})</h3>
+          <div class="file-upload">
+            <input 
+              type="file" 
+              id="floorplans-upload" 
+              multiple 
+              accept=".png,.jpg,.jpeg,.pdf"
+              (change)="onFloorPlansSelected($event)"
+              #floorPlansInput>
+            <label for="floorplans-upload" class="btn-add">
+              + Lägg till
+            </label>
+            @if (uploadingFloorPlans) {
+              <span class="loading"></span>
+            }
+          </div>
+        </div>
+        @if (floorPlans.length === 0) {
+          <p class="no-images">Inga planlösningar uppladdade än</p>
+        } @else {
+          <div class="image-grid">
+            @for (plan of floorPlans; track plan.path) {
+              <div class="image-card">
+                <img [src]="plan.url" [alt]="plan.name">
+                <button 
+                  class="btn-delete-overlay" 
+                  (click)="deleteImage(plan.path, 'floor-plans')"
+                  [disabled]="deletingImage"
+                  title="Radera">
+                  <span class="material-symbols-outlined">delete</span>
+                </button>
+              </div>
+            }
+          </div>
+        }
+      </div>
+    </div>
+  }
+</div>
+
+<app-confirm-modal
+  [show]="showDeleteModal"
+  [title]="'Radera bild'"
+  [message]="'Är du säker på att du vill radera denna bild?'"
+  [confirmText]="'Radera'"
+  [cancelText]="'Avbryt'"
+  (confirm)="onConfirmDelete()"
+  (cancel)="onCancelDelete()">
+</app-confirm-modal>

@@ -1,0 +1,59 @@
+<div class="description-section">
+
+  @if (descriptionSuccess) {
+    <div class="success-message">{{ descriptionSuccess }}</div>
+  }
+  @if (descriptionError) {
+    <div class="error-message">{{ descriptionError }}</div>
+  }
+
+  @if (loadingDescription) {
+    <div class="loading-container">
+      <div class="loading"></div>
+      <p>Laddar beskrivning...</p>
+    </div>
+  } @else {
+    <div class="description-form">
+      <div class="form-group">
+        <label for="desc-title">Rubrik</label>
+        <input 
+          type="text" 
+          id="desc-title"
+          [(ngModel)]="descriptionData.title"
+          placeholder="Välkommen till...">
+      </div>
+      <div class="form-group">
+        <label for="desc-subtitle">Underrubrik</label>
+        <input 
+          type="text" 
+          id="desc-subtitle"
+          [(ngModel)]="descriptionData.subtitle"
+          placeholder="Ditt perfekta semesterhem...">
+      </div>
+      <div class="form-group">
+        <label for="desc-description">Beskrivning</label>
+        <textarea 
+          id="desc-description"
+          [(ngModel)]="descriptionData.description"
+          placeholder="Upplev autentiskt spanskt boende..."
+          rows="4"></textarea>
+      </div>
+      <div class="form-group">
+        <label for="footer">Footer</label>
+        <textarea 
+          id="footer"
+          [(ngModel)]="descriptionData.footer"
+          placeholder="Telefon: +34 123 456 789&#10;E-post: info@chirimoyo33.com&#10;Adress: Calle Chirimoyo 33, Fuengirola, España"
+          rows="4"></textarea>
+      </div>
+      <div class="form-actions">
+        <button 
+          class="btn-save" 
+          (click)="saveDescription()"
+          [disabled]="descriptionLoading || !descriptionData.title || !descriptionData.subtitle || !descriptionData.description">
+          {{ descriptionLoading ? 'Sparar...' : 'Spara' }}
+        </button>
+      </div>
+    </div>
+  }
+</div>

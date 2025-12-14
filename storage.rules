@@ -1,0 +1,27 @@
+rules_version = '2';
+
+// Firebase Storage Security Rules
+service firebase.storage {
+  match /b/{bucket}/o {
+    // Allow anyone to read images (public gallery)
+    match /{allPaths=**} {
+      allow read: if true;
+    }
+    
+    // Helper function to check if user is admin via Firestore
+    function isAdmin() {
+      return request.auth != null 
+        && firestore.get(/databases/(default)/documents/users/$(request.auth.uid)).data.role == 'admin';
+    }
+    
+    // Only admin users can upload/delete photos
+    match /photos/{fileName} {
+      allow write, delete: if isAdmin();
+    }
+    
+    // Only admin users can upload/delete floor plans
+    match /floor-plans/{fileName} {
+      allow write, delete: if isAdmin();
+    }
+  }
+}

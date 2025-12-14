@@ -1,14 +1,11 @@
 <nav class="navbar">
   <div class="nav-container">
     <a routerLink="/" class="logo">
-      <h2>Chirimoyo 33</h2>
+      <h2>Calle Chirimoyo 33</h2>
+      <p>29650 Mijas, Málaga, España</p>
     </a>
     
-    <ul class="nav-links">
-      <li><a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}">Hem</a></li>
-      <li><a routerLink="/calendar" routerLinkActive="active">Tillgänglighet</a></li>
-      <li><a routerLink="/booking" routerLinkActive="active">Boka nu</a></li>
-      
+    <ul class="nav-links">      
       @if (currentUser$ | async; as user) {
         <li class="user-profile">
           <button class="profile-button" (click)="toggleDropdown()">
@@ -31,8 +28,13 @@
                 </a>
                 <div class="dropdown-divider"></div>
               }
+              <button (click)="toggleTheme()" class="dropdown-item theme-item">
+                <span class="dropdown-icon">{{ isDarkMode ? '☀️' : '🌙' }}</span>
+                {{ isDarkMode ? 'Ljust läge' : 'Mörkt läge' }}
+              </button>
+              <div class="dropdown-divider"></div>
               <button (click)="logout()" class="dropdown-item logout-item">
-                <span class="dropdown-icon">🚪</span>
+                <span class="dropdown-icon">🚺</span>
                 Logga ut
               </button>
             </div>
@@ -42,13 +44,5 @@
         <li><a routerLink="/login" routerLinkActive="active" class="btn-login">Logga in</a></li>
       }
     </ul>
-    
-    <button class="theme-toggle" (click)="toggleTheme()" [attr.aria-label]="isDarkMode ? 'Byt till ljust läge' : 'Byt till mörkt läge'">
-      @if (isDarkMode) {
-        <span class="theme-icon">☀️</span>
-      } @else {
-        <span class="theme-icon">🌙</span>
-      }
-    </button>
   </div>
 </nav>

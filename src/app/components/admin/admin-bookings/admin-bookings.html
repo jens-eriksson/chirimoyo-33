@@ -1,0 +1,196 @@
+<div class="bookings-section">
+  <div class="section-header">
+    <button class="btn-add" (click)="toggleBookingForm()">
+      + Lägg till
+    </button>
+  </div>
+
+  @if (bookingError) {
+    <div class="error-message">{{ bookingError }}</div>
+  }
+
+  @if (bookingSuccess) {
+    <div class="success-message">{{ bookingSuccess }}</div>
+  }
+
+  @if (loading) {
+    <div class="loading-container">
+      <div class="loading"></div>
+      <p>Laddar bokningar...</p>
+    </div>
+  } @else {
+    <div class="bookings-stats">
+      <div class="stat-card">
+        <h3>{{ getTotalBookings() }}</h3>
+        <p>Antal bokningar</p>
+      </div>
+      <div class="stat-card">
+        <h3>{{ getTotalRevenue() }} SEK</h3>
+        <p>Total intäkt</p>
+      </div>
+    </div>
+
+    @if (bookings.length === 0) {
+      <div class="no-bookings">
+        <p>Inga bokningar ännu</p>
+      </div>
+    } @else {
+      <div class="bookings-table">
+        @for (booking of bookings; track booking.id) {
+        <div class="booking-card fade-in">
+          <div class="booking-header-row">
+            <div class="booking-info">
+              <h3>{{ booking.userName }}</h3>
+              <p class="email">{{ booking.userEmail }}</p>
+            </div>
+            <span class="payed-badge" [class.payed]="booking.payed" [class.unpayed]="!booking.payed">
+              {{ booking.payed ? 'BETALD' : 'OBETALD' }}
+            </span>
+          </div>
+
+          <div class="booking-details">
+            <div class="detail-item">
+              <span class="label">Incheckning:</span>
+              <span class="value">{{ formatDate(booking.checkInDate) }}</span>
+            </div>
+            <div class="detail-item">
+              <span class="label">Utcheckning:</span>
+              <span class="value">{{ formatDate(booking.checkOutDate) }}</span>
+            </div>
+            <div class="detail-item">
+              <span class="label">Antal dagar:</span>
+              <span class="value">{{ booking.numberOfDays }}</span>
+            </div>
+            <div class="detail-item">
+              <span class="label">Totalt pris:</span>
+              <span class="value price">{{ booking.totalPrice }} SEK</span>
+            </div>
+            <div class="detail-item">
+              <span class="label">Begärt:</span>
+              <span class="value">{{ formatDate(booking.createdAt) }}</span>
+            </div>
+          </div>
+
+          @if (booking.message) {
+            <div class="booking-message">
+              <span class="label">Meddelande:</span>
+              <p>{{ booking.message }}</p>
+            </div>
+          }
+
+          <div class="booking-actions">
+            <button 
+              (click)="togglePayedStatus(booking.id!, booking.payed)"
+              [class.btn-mark-payed]="!booking.payed"
+              [class.btn-mark-unpayed]="booking.payed">
+              {{ booking.payed ? '✕ Markera som obetald' : '✓ Markera som betald' }}
+            </button>
+            <button 
+              (click)="deleteBooking(booking.id!)"
+              class="btn-delete">
+              🗑️ Radera
+            </button>
+          </div>
+        </div>
+      }
+      </div>
+    }
+  }
+</div>
+
+@if (showBookingForm) {
+  <div class="modal-overlay" (click)="toggleBookingForm()">
+    <div class="modal-content" (click)="$event.stopPropagation()">
+      <div class="modal-header">
+        <h3>Ny bokning</h3>
+        <button class="btn-close" (click)="toggleBookingForm()">&times;</button>
+      </div>
+      
+      <div class="booking-form">
+        <div class="form-group">
+          <label for="bookingName">Namn *</label>
+          <input 
+            type="text" 
+            id="bookingName"
+            [(ngModel)]="newBooking.userName"
+            placeholder="För- och efternamn"
+            [disabled]="bookingLoading">
+        </div>
+
+        <div class="form-group">
+          <label for="bookingEmail">E-post *</label>
+          <input 
+            type="email" 
+            id="bookingEmail"
+            [(ngModel)]="newBooking.userEmail"
+            placeholder="exempel@email.com"
+            [disabled]="bookingLoading">
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="bookingCheckIn">Incheckning *</label>
+            <input 
+              type="date" 
+              id="bookingCheckIn"
+              [(ngModel)]="newBooking.checkInDate"
+              (ngModelChange)="calculateBookingPrice()"
+              [disabled]="bookingLoading">
+          </div>
+
+          <div class="form-group">
+            <label for="bookingCheckOut">Utcheckning *</label>
+            <input 
+              type="date" 
+              id="bookingCheckOut"
+              [(ngModel)]="newBooking.checkOutDate"
+              (ngModelChange)="calculateBookingPrice()"
+              [disabled]="bookingLoading">
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="bookingMessage">Meddelande (valfritt)</label>
+          <textarea 
+            id="bookingMessage"
+            [(ngModel)]="newBooking.message"
+            placeholder="Eventuella speciella önskemål..."
+            rows="3"
+            [disabled]="bookingLoading"></textarea>
+        </div>
+
+        @if (calculatedPrice !== null) {
+          <div class="price-display">
+            <span class="price-label">Beräknat pris:</span>
+            <span class="price-amount">{{ calculatedPrice }} SEK</span>
+          </div>
+        }
+
+        <div class="form-actions">
+          <button 
+            class="btn-cancel" 
+            (click)="toggleBookingForm()"
+            [disabled]="bookingLoading">
+            Avbryt
+          </button>
+          <button 
+            class="btn-save" 
+            (click)="createBooking()"
+            [disabled]="bookingLoading || !newBooking.userName || !newBooking.userEmail || !newBooking.checkInDate || !newBooking.checkOutDate">
+            {{ bookingLoading ? 'Skapar...' : 'Skapa bokning' }}
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+}
+
+<app-confirm-modal
+  [show]="showDeleteBookingModal"
+  [title]="'Radera bokning'"
+  [message]="'Är du säker på att du vill radera denna bokning? Detta går inte att ångra.'"
+  [confirmText]="'Radera'"
+  [cancelText]="'Avbryt'"
+  (confirm)="onConfirmDeleteBooking()"
+  (cancel)="onCancelDeleteBooking()">
+</app-confirm-modal>

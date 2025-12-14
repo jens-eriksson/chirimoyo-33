@@ -1,0 +1,117 @@
+import { Component, OnInit, inject } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { FeaturesService, Feature } from '../../../services/features';
+
+@Component({
+  selector: 'app-admin-features',
+  imports: [CommonModule, FormsModule],
+  templateUrl: './admin-features.html',
+  styleUrl: './admin-features.scss'
+})
+export class AdminFeatures implements OnInit {
+  featuresService = inject(FeaturesService);
+  
+  features: Feature[] = [];
+  loadingFeatures = false;
+  showFeatureForm = false;
+  editingFeature: Feature | null = null;
+  featureError = '';
+  featureSuccess = '';
+  featureLoading = false;
+  
+  newFeature = {
+    icon: '',
+    title: '',
+    description: '',
+    order: 0
+  };
+
+  ngOnInit() {
+    this.loadFeatures();
+  }
+
+  loadFeatures() {
+    this.loadingFeatures = true;
+    this.featuresService.getFeatures().subscribe({
+      next: (features) => {
+        this.features = features;
+        this.loadingFeatures = false;
+      },
+      error: (err) => {
+        console.error('Error loading features:', err);
+        this.loadingFeatures = false;
+      }
+    });
+  }
+
+  toggleFeatureForm() {
+    this.showFeatureForm = !this.showFeatureForm;
+    if (!this.showFeatureForm) {
+      this.editingFeature = null;
+      this.newFeature = { icon: '', title: '', description: '', order: 0 };
+      this.featureError = '';
+      this.featureSuccess = '';
+    }
+  }
+
+  editFeature(feature: Feature) {
+    this.editingFeature = feature;
+    this.newFeature = {
+      icon: feature.icon,
+      title: feature.title,
+      description: feature.description,
+      order: feature.order
+    };
+    this.showFeatureForm = true;
+  }
+
+  async saveFeature() {
+    this.featureError = '';
+    this.featureSuccess = '';
+    this.featureLoading = true;
+
+    try {
+      if (this.editingFeature) {
+        // Update existing feature
+        await this.featuresService.updateFeature(this.editingFeature.id!, this.newFeature);
+        this.featureSuccess = 'Egenskapen uppdaterades!';
+      } else {
+        // Create new feature
+        await this.featuresService.addFeature(this.newFeature);
+        this.featureSuccess = 'Egenskapen skapades!';
+      }
+
+      this.newFeature = { icon: '', title: '', description: '', order: 0 };
+      this.editingFeature = null;
+      this.showFeatureForm = false;
+      this.loadFeatures();
+
+      setTimeout(() => {
+        this.featureSuccess = '';
+      }, 3000);
+    } catch (err: any) {
+      this.featureError = 'Misslyckades: ' + (err.message || 'Okänt fel');
+    } finally {
+      this.featureLoading = false;
+    }
+  }
+
+  async deleteFeature(feature: Feature) {
+    if (!confirm(`Är du säker på att du vill radera "${feature.title}"?`)) {
+      return;
+    }
+
+    try {
+      await this.featuresService.deleteFeature(feature.id!);
+      this.featureSuccess = 'Egenskapen raderades!';
+      this.loadFeatures();
+
+      setTimeout(() => {
+        this.featureSuccess = '';
+      }, 3000);
+    } catch (err: any) {
+      this.featureError = 'Misslyckades: ' + (err.message || 'Okänt fel');
+    }
+  }
+}

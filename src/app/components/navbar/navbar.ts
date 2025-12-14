@@ -16,22 +16,44 @@ export class Navbar implements OnInit {
   currentUser$: Observable<User | null> = this.authService.currentUser$;
   dropdownOpen = false;
   isDarkMode = false;
+  currentUser: User | null = null;
 
   ngOnInit() {
-    // Check for saved theme preference or default to system preference
-    const savedTheme = localStorage.getItem('theme');
-    if (savedTheme) {
-      this.isDarkMode = savedTheme === 'dark';
-    } else {
-      this.isDarkMode = window.matchMedia('(prefers-color-scheme: dark)').matches;
-    }
-    this.applyTheme();
+    // Subscribe to current user to get theme preference
+    this.currentUser$.subscribe(user => {
+      this.currentUser = user;
+      if (user && user.theme) {
+        // Use user's saved theme preference
+        this.isDarkMode = user.theme === 'dark';
+      } else {
+        // Fall back to localStorage or default to light theme
+        const savedTheme = localStorage.getItem('theme');
+        if (savedTheme) {
+          this.isDarkMode = savedTheme === 'dark';
+        } else {
+          this.isDarkMode = false; // Default to light theme
+        }
+      }
+      this.applyTheme();
+    });
   }
 
-  toggleTheme() {
+  async toggleTheme() {
     this.isDarkMode = !this.isDarkMode;
     this.applyTheme();
-    localStorage.setItem('theme', this.isDarkMode ? 'dark' : 'light');
+    const theme = this.isDarkMode ? 'dark' : 'light';
+    
+    // Save to localStorage for non-authenticated users
+    localStorage.setItem('theme', theme);
+    
+    // Save to user profile if authenticated
+    if (this.currentUser) {
+      try {
+        await this.authService.updateUserTheme(this.currentUser.uid, theme);
+      } catch (error) {
+        console.error('Error updating theme preference:', error);
+      }
+    }
   }
 
   private applyTheme() {

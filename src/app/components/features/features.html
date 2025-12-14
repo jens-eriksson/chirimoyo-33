@@ -1,0 +1,11 @@
+<section class="features-section">
+  <div class="features-grid">
+    @for (feature of features; track feature.title) {
+      <div class="feature-card fade-in">
+        <div class="feature-icon">{{ feature.icon }}</div>
+        <h3>{{ feature.title }}</h3>
+        <p>{{ feature.description }}</p>
+      </div>
+    }
+  </div>
+</section>

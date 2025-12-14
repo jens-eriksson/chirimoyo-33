@@ -1,0 +1,108 @@
+<div class="pricing-section">
+  <div class="section-header">
+    <button class="btn-add" (click)="togglePriceRuleForm()">
+      {{ showPriceRuleForm ? 'Avbryt' : '+ Lägg till' }}
+    </button>
+  </div>
+
+  @if (priceRuleError) {
+    <div class="error-message">{{ priceRuleError }}</div>
+  }
+
+  @if (priceRuleSuccess) {
+    <div class="success-message">{{ priceRuleSuccess }}</div>
+  }
+
+  @if (showPriceRuleForm) {
+    <div class="price-rule-form">
+      <h3>{{ editingPriceRule ? 'Redigera prisregel' : 'Ny prisregel' }}</h3>
+      
+      <div class="form-group">
+        <label for="priceName">Namn</label>
+        <input 
+          type="text" 
+          id="priceName"
+          [(ngModel)]="newPriceRule.name"
+          placeholder="t.ex. Högsäsong, Lågsäsong"
+          [disabled]="priceRuleLoading">
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="priceStartDate">Startdatum</label>
+          <input 
+            type="date" 
+            id="priceStartDate"
+            [(ngModel)]="newPriceRule.startDate"
+            [disabled]="priceRuleLoading">
+        </div>
+
+        <div class="form-group">
+          <label for="priceEndDate">Slutdatum</label>
+          <input 
+            type="date" 
+            id="priceEndDate"
+            [(ngModel)]="newPriceRule.endDate"
+            [disabled]="priceRuleLoading">
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="priceDailyRate">Pris per natt (SEK)</label>
+        <input 
+          type="number" 
+          id="priceDailyRate"
+          [(ngModel)]="newPriceRule.dailyRate"
+          placeholder="0"
+          min="0"
+          [disabled]="priceRuleLoading">
+      </div>
+
+      <div class="form-actions">
+        <button 
+          class="btn-save" 
+          (click)="editingPriceRule ? updatePriceRule() : createPriceRule()"
+          [disabled]="priceRuleLoading || !newPriceRule.name || !newPriceRule.startDate || !newPriceRule.endDate || !newPriceRule.dailyRate">
+          {{ priceRuleLoading ? 'Sparar...' : (editingPriceRule ? 'Uppdatera' : 'Skapa') }}
+        </button>
+      </div>
+    </div>
+  }
+
+  @if (loadingPriceRules) {
+    <div class="loading-container">
+      <div class="loading"></div>
+      <p>Laddar priser...</p>
+    </div>
+  } @else {
+    <div class="price-rules-list">
+      @if (priceRules.length === 0) {
+        <p class="empty-state">Inga prisregler ännu. Lägg till din första prisregel!</p>
+      } @else {
+        @for (rule of priceRules; track rule.id) {
+          <div class="price-rule-card">
+            <div class="price-rule-info">
+              <h3>{{ rule.name }}</h3>
+              <div class="price-rule-dates">
+                <span class="material-symbols-outlined">calendar_month</span>
+                <span>{{ rule.startDate }} → {{ rule.endDate }}</span>
+              </div>
+              <div class="price-rule-rate">
+                <span class="amount">{{ rule.dailyRate }} SEK</span>
+                <span class="per-night">per natt</span>
+              </div>
+            </div>
+            <div class="price-rule-actions">
+              <button class="btn-edit" (click)="editPriceRule(rule)">
+                <span class="material-symbols-outlined">edit</span>
+              </button>
+              <button class="btn-delete" (click)="deletePriceRule(rule.id!)">
+                <span class="material-symbols-outlined">delete</span>
+              </button>
+            </div>
+          </div>
+        }
+      }
+    </div>
+  }
+</div>

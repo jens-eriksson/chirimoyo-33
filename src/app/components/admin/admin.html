@@ -1,203 +1,57 @@
 <div class="admin-container">
-  <div class="admin-header">
-    <h1>Adminpanel</h1>
-    <p>Hantera bokningar och användare för Chirimoyo 33</p>
+  <!-- Mobile Dropdown -->
+  <div class="mobile-tab-dropdown">
+    <button class="dropdown-toggle" (click)="showMobileMenu = !showMobileMenu">
+      <span>{{ getActiveTabLabel() }}</span>
+      <span class="dropdown-arrow" [class.open]="showMobileMenu">▼</span>
+    </button>
+    @if (showMobileMenu) {
+      <div class="dropdown-menu">
+        @for (tab of tabs; track tab.id) {
+          <button 
+            class="dropdown-item" 
+            [class.active]="activeTab === tab.id"
+            (click)="selectTab(tab.id)">
+            {{ tab.label }}
+          </button>
+        }
+      </div>
+    }
   </div>
 
+  <!-- Desktop Tabs -->
   <div class="admin-tabs">
-    <button 
-      class="tab-button" 
-      [class.active]="activeTab === 'bookings'"
-      (click)="activeTab = 'bookings'">
-      Bokningar
-    </button>
-    <button 
-      class="tab-button" 
-      [class.active]="activeTab === 'users'"
-      (click)="activeTab = 'users'">
-      Användare
-    </button>
+    @for (tab of tabs; track tab.id) {
+      <button 
+        class="tab-button" 
+        [class.active]="activeTab === tab.id"
+        (click)="activeTab = tab.id">
+        {{ tab.label }}
+      </button>
+    }
   </div>
 
   @if (activeTab === 'bookings') {
-    @if (loading) {
-      <div class="loading-container">
-        <div class="loading"></div>
-        <p>Laddar bokningar...</p>
-      </div>
-    } @else {
-      <div class="bookings-stats">
-        <div class="stat-card">
-          <h3>{{ bookings.length }}</h3>
-          <p>Totalt bokningar</p>
-        </div>
-        <div class="stat-card">
-          <h3>{{ getPendingCount() }}</h3>
-          <p>Väntande</p>
-        </div>
-        <div class="stat-card">
-          <h3>{{ getConfirmedCount() }}</h3>
-          <p>Bekräftade</p>
-        </div>
-        <div class="stat-card">
-          <h3>{{ getCancelledCount() }}</h3>
-          <p>Avbokade</p>
-        </div>
-      </div>
-
-      @if (bookings.length === 0) {
-        <div class="no-bookings">
-          <p>Inga bokningar ännu</p>
-        </div>
-      } @else {
-        <div class="bookings-table">
-          @for (booking of bookings; track booking.id) {
-          <div class="booking-card fade-in">
-            <div class="booking-header-row">
-              <div class="booking-info">
-                <h3>{{ booking.userName }}</h3>
-                <p class="email">{{ booking.userEmail }}</p>
-              </div>
-              <span class="status-badge" [ngClass]="getStatusClass(booking.status)">
-                {{ booking.status | uppercase }}
-              </span>
-            </div>
-
-            <div class="booking-details">
-              <div class="detail-item">
-                <span class="label">Incheckning:</span>
-                <span class="value">{{ formatDate(booking.checkInDate) }}</span>
-              </div>
-              <div class="detail-item">
-                <span class="label">Utcheckning:</span>
-                <span class="value">{{ formatDate(booking.checkOutDate) }}</span>
-              </div>
-              <div class="detail-item">
-                <span class="label">Gäster:</span>
-                <span class="value">{{ booking.guests }}</span>
-              </div>
-              <div class="detail-item">
-                <span class="label">Begärt:</span>
-                <span class="value">{{ formatDate(booking.createdAt) }}</span>
-              </div>
-            </div>
-
-            @if (booking.message) {
-              <div class="booking-message">
-                <span class="label">Meddelande:</span>
-                <p>{{ booking.message }}</p>
-              </div>
-            }
-
-            <div class="booking-actions">
-              <button 
-                (click)="updateStatus(booking.id!, 'confirmed')"
-                class="btn-confirm"
-                [disabled]="booking.status === 'confirmed'">
-                ✓ Bekräfta
-              </button>
-              <button 
-                (click)="updateStatus(booking.id!, 'pending')"
-                class="btn-pending"
-                [disabled]="booking.status === 'pending'">
-                ⟳ Väntande
-              </button>
-              <button 
-                (click)="updateStatus(booking.id!, 'cancelled')"
-                class="btn-cancel"
-                [disabled]="booking.status === 'cancelled'">
-                ✕ Avboka
-              </button>
-            </div>
-          </div>
-        }
-        </div>
-      }
-    }
+    <app-admin-bookings></app-admin-bookings>
   }
 
   @if (activeTab === 'users') {
-    <div class="users-section">
-      @if (showUserForm) {
-        <div class="section-header">
-          <h2>Skapa ny användare</h2>
-        </div>
+    <app-admin-users></app-admin-users>
+  }
 
-        @if (userError) {
-          <div class="error-message">
-            <p>{{ userError }}</p>
-          </div>
-        }
+  @if (activeTab === 'images') {
+    <app-admin-images></app-admin-images>
+  }
 
-        @if (userSuccess) {
-          <div class="success-message">
-            <p>{{ userSuccess }}</p>
-          </div>
-        }
+  @if (activeTab === 'features') {
+    <app-admin-features></app-admin-features>
+  }
 
-        <div class="user-form-card">
-          <form (ngSubmit)="createUser()" #userForm="ngForm">
-          <div class="form-group">
-            <label for="userEmail">E-postadress *</label>
-            <input 
-              type="email" 
-              id="userEmail"
-              name="userEmail"
-              [(ngModel)]="newUser.email"
-              required
-              email>
-          </div>
+  @if (activeTab === 'description') {
+    <app-admin-description></app-admin-description>
+  }
 
-          <div class="form-group">
-            <label for="userName">Namn (valfritt)</label>
-            <input 
-              type="text" 
-              id="userName"
-              name="userName"
-              [(ngModel)]="newUser.displayName">
-          </div>
-
-          <div class="form-group">
-            <label for="userRole">Roll *</label>
-            <select 
-              id="userRole"
-              name="userRole"
-              [(ngModel)]="newUser.role"
-              required>
-              <option value="customer">Kund</option>
-              <option value="admin">Administratör</option>
-            </select>
-          </div>
-
-          <button 
-            type="submit" 
-            class="btn-primary btn-submit"
-            [disabled]="userLoading || !userForm.valid">
-            @if (userLoading) {
-              <span class="loading"></span>
-            } @else {
-              Skapa användare
-            }
-          </button>
-        </form>
-      </div>
-      }
-
-      <div class="section-header">
-        <h2>Registrerade användare</h2>
-        <button 
-          class="btn-primary btn-create-user"
-          (click)="toggleUserForm()">
-          {{ showUserForm ? 'Avbryt' : '+ Skapa ny användare' }}
-        </button>
-      </div>
-
-      <app-users
-        [users]="users"
-        [loading]="usersLoading"
-        [currentUserId]="currentUserId"
-        (toggleRole)="toggleUserRole($event)">
-      </app-users>
-    </div>
+  @if (activeTab === 'pricing') {
+    <app-admin-pricing></app-admin-pricing>
   }
 </div>

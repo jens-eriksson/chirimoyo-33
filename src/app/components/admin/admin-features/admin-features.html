@@ -1,0 +1,138 @@
+<div class="features-section">
+  <div class="section-header">
+    <button class="btn-add" (click)="toggleFeatureForm()">
+      {{ showFeatureForm ? 'Avbryt' : '+ Lägg till' }}
+    </button>
+  </div>
+
+  @if (featureSuccess) {
+    <div class="success-message">{{ featureSuccess }}</div>
+  }
+  @if (featureError) {
+    <div class="error-message">{{ featureError }}</div>
+  }
+
+  @if (showFeatureForm) {
+    <div class="feature-form">
+      <h3>{{ editingFeature ? 'Redigera egenskap' : 'Ny egenskap' }}</h3>
+      
+      <div class="form-group">
+        <label for="feature-icon">Emoji/Ikon</label>
+        <select 
+          id="feature-icon"
+          [(ngModel)]="newFeature.icon"
+          class="icon-select">
+          <option value="">Välj en ikon...</option>
+          <option value="❄️">❄️ AC/Kyla</option>
+          <option value="🧘">🧘 Avkoppling</option>
+          <option value="🛁">🛁 Badrum</option>
+          <option value="🏔️">🏔️ Berg</option>
+          <option value="🔥">🔥 Braskamin</option>
+          <option value="🧯">🧯 Brandskydd</option>
+          <option value="🚴">🚴 Cykling</option>
+          <option value="👨‍👩‍👧‍👦">👨‍👩‍👧‍👦 Familjevänlig</option>
+          <option value="🎣">🎣 Fiske</option>
+          <option value="🌲">🌲 Skog</option>
+          <option value="⛳">⛳ Golf</option>
+          <option value="🏠">🏠 Hus</option>
+          <option value="🐾">🐾 Husdjur</option>
+          <option value="☕">☕ Kaffe</option>
+          <option value="🍳">🍳 Kök</option>
+          <option value="🍽️">🍽️ Matplats</option>
+          <option value="🌍">🌍 Miljövänlig</option>
+          <option value="🎵">🎵 Musik</option>
+          <option value="🎯">🎯 Målgrupp</option>
+          <option value="🏞️">🏞️ Natur</option>
+          <option value="🚗">🚗 Parkering</option>
+          <option value="🏊">🏊 Pool</option>
+          <option value="⭐">⭐ Premium</option>
+          <option value="🏊">🏊 Simning</option>
+          <option value="🎿">🎿 Skidåkning</option>
+          <option value="🏖️">🏖️ Strand</option>
+          <option value="🛌">🛌 Säng</option>
+          <option value="🔒">🔒 Säkerhet</option>
+          <option value="♿">♿ Tillgänglighet</option>
+          <option value="🌳">🌳 Trädgård</option>
+          <option value="📺">📺 TV</option>
+          <option value="🧺">🧺 Tvättmaskin</option>
+          <option value="🎮">🎮 Underhållning</option>
+          <option value="🌅">🌅 Utsikt</option>
+          <option value="⛷️">⛷️ Vintersport</option>
+          <option value="🌡️">🌡️ Värme</option>
+          <option value="📡">📡 Wi-Fi</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="feature-title">Titel</label>
+        <input 
+          type="text" 
+          id="feature-title"
+          [(ngModel)]="newFeature.title"
+          placeholder="T.ex. Rymlig villa">
+      </div>
+
+      <div class="form-group">
+        <label for="feature-description">Beskrivning</label>
+        <textarea 
+          id="feature-description"
+          [(ngModel)]="newFeature.description"
+          placeholder="Beskriv funktionen..."
+          rows="3"></textarea>
+      </div>
+
+      <div class="form-group">
+        <label for="feature-order">Sorteringsordning</label>
+        <input 
+          type="number" 
+          id="feature-order"
+          [(ngModel)]="newFeature.order"
+          min="0">
+      </div>
+
+      <div class="form-actions">
+        <button 
+          class="btn-save" 
+          (click)="saveFeature()"
+          [disabled]="featureLoading || !newFeature.icon || !newFeature.title || !newFeature.description">
+          {{ featureLoading ? 'Sparar...' : 'Spara' }}
+        </button>
+        <button class="btn-cancel" (click)="toggleFeatureForm()">
+          Avbryt
+        </button>
+      </div>
+    </div>
+  }
+
+  @if (loadingFeatures) {
+    <div class="loading-container">
+      <div class="loading"></div>
+      <p>Laddar egenskaper...</p>
+    </div>
+  } @else {
+    @if (features.length === 0) {
+      <p class="no-items">Inga egenskaper än. Lägg till en!</p>
+    } @else {
+      <div class="features-list">
+        @for (feature of features; track feature.id) {
+          <div class="feature-item">
+            <div class="feature-icon">{{ feature.icon }}</div>
+            <div class="feature-content">
+              <h3>{{ feature.title }}</h3>
+              <p>{{ feature.description }}</p>
+              <small>Ordning: {{ feature.order }}</small>
+            </div>
+            <div class="feature-actions">
+              <button class="btn-edit" (click)="editFeature(feature)">
+                 Redigera
+              </button>
+              <button class="btn-delete" (click)="deleteFeature(feature)">
+                 Radera
+              </button>
+            </div>
+          </div>
+        }
+      </div>
+    }
+  }
+</div>

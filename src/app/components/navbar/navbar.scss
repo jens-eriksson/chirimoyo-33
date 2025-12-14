@@ -41,34 +41,6 @@
     gap: 0.5rem;
   }
   
-  .theme-toggle {
-    background-color: transparent;
-    border: 2px solid var(--border-color);
-    border-radius: 50%;
-    width: 40px;
-    height: 40px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    cursor: pointer;
-    transition: all 0.3s ease;
-    padding: 0;
-    flex-shrink: 0;
-    
-    .theme-icon {
-      font-size: 1.2rem;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-    
-    &:hover {
-      background-color: var(--hover-bg);
-      border-color: var(--primary-color);
-      transform: rotate(20deg);
-    }
-  }
-  
   a {
     color: var(--text-color);
     font-weight: 600;
@@ -203,6 +175,12 @@
           background-color: rgba(224, 122, 95, 0.1);
         }
       }
+
+      &.theme-item {
+        &:hover {
+          background-color: var(--background-color);
+        }
+      }
     }
   }
 }
@@ -219,25 +197,49 @@
 }
 
 @media (max-width: 768px) {
-  .nav-links {
-    gap: 1rem;
-    font-size: 0.9rem;
+  .navbar {
+    padding: 0.75rem 0;
   }
-  
+
   .nav-container {
     padding: 0 1rem;
+    gap: 1rem;
+  }
+
+  .logo h2 {
+    font-size: 1.4rem;
+  }
+  
+  .nav-links {
+    gap: 0.75rem;
+    font-size: 0.85rem;
+    flex-wrap: wrap;
+    
+    a {
+      padding: 0.5rem 0.75rem;
+      font-size: 0.85rem;
+    }
   }
   
   .user-profile {
     .profile-button {
+      padding: 0.5rem 0.75rem;
+      font-size: 0.85rem;
+      
       .user-name {
         display: none;
+      }
+      
+      .user-avatar {
+        width: 32px;
+        height: 32px;
       }
     }
     
     .dropdown-menu {
-      right: -1rem;
-      min-width: 180px;
+      right: 0;
+      min-width: 200px;
+      font-size: 0.9rem;
     }
   }
 }

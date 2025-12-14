@@ -1,13 +1,25 @@
 <div class="login-container">
   <div class="login-card fade-in">
-    <div class="login-header">
-      <h1>Välkommen till Chirimoyo 33</h1>
-      <p>Logga in för att boka din perfekta spanska vistelse</p>
-    </div>
 
     @if (error) {
       <div class="error-message">
         <p>{{ error }}</p>
+      </div>
+    }
+
+    @if (showContactInfo) {
+      <div class="contact-info-box">
+        <h3>Kontakta oss för att registrera dig</h3>
+        <p>För att kunna logga in och boka måste du först registreras av en administratör.</p>
+        <div class="contact-details">
+          <div class="contact-item">
+            <span class="icon">📧</span>
+            <div>
+              <h4>E-post</h4>
+              <a href="mailto:info@chirimoyo33.com">info@chirimoyo33.com</a>
+            </div>
+          </div>
+        </div>
       </div>
     }
 
@@ -28,16 +40,6 @@
           Fortsätt med Google
         }
       </button>
-
-      <div class="login-info">
-        <h3>Varför logga in?</h3>
-        <ul>
-          <li>📅 Gör och hantera bokningar</li>
-          <li>📧 Få bokningsbekräftelser</li>
-          <li>👤 Personlig upplevelse</li>
-          <li>📱 Spåra dina reservationer</li>
-        </ul>
-      </div>
     </div>
   </div>
 </div>

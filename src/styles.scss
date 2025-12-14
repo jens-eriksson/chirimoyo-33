@@ -51,10 +51,17 @@
   margin: 0;
   padding: 0;
   box-sizing: border-box;
+  /* Improve touch interactions on mobile */
+  -webkit-tap-highlight-color: rgba(255, 193, 7, 0.3);
 }
 
 html {
   transition: background-color 0.3s ease, color 0.3s ease;
+  /* Prevent font size adjustments on orientation change */
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  /* Enable smooth scrolling */
+  scroll-behavior: smooth;
 }
 
 body {
@@ -63,6 +70,11 @@ body {
   color: var(--text-color);
   line-height: 1.6;
   transition: background-color 0.3s ease, color 0.3s ease;
+  /* Improve font rendering on mobile */
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  /* Prevent horizontal scroll */
+  overflow-x: hidden;
 }
 
 h1, h2, h3, h4, h5, h6 {
@@ -104,6 +116,10 @@ button, .btn {
   font-size: 1rem;
   font-weight: 600;
   transition: all 0.3s ease;
+  /* Improve button touch targets on mobile */
+  min-height: 44px;
+  min-width: 44px;
+  touch-action: manipulation;
   
   &.btn-primary {
     background-color: var(--primary-color);
@@ -113,6 +129,10 @@ button, .btn {
       background-color: color.adjust(#FFC107, $lightness: -10%);
       transform: translateY(-2px);
       box-shadow: 0 4px 8px var(--shadow);
+    }
+
+    &:active {
+      transform: translateY(0);
     }
   }
   
@@ -124,6 +144,10 @@ button, .btn {
       background-color: color.adjust(#E07A5F, $lightness: -10%);
       transform: translateY(-2px);
       box-shadow: 0 4px 8px var(--shadow);
+    }
+
+    &:active {
+      transform: translateY(0);
     }
   }
   
@@ -146,10 +170,49 @@ input, textarea, select {
   font-size: 1rem;
   width: 100%;
   transition: border-color 0.3s ease;
+  /* Improve form inputs on mobile */
+  min-height: 44px;
   
   &:focus {
     outline: none;
     border-color: var(--primary-color);
+  }
+}
+
+textarea {
+  resize: vertical;
+  min-height: 100px;
+}
+
+/* Mobile-specific improvements */
+@media (max-width: 768px) {
+  body {
+    font-size: 16px; /* Prevent zoom on input focus in iOS */
+  }
+
+  input, textarea, select {
+    font-size: 16px; /* Prevent iOS zoom on focus */
+  }
+
+  .container {
+    padding: 1rem;
+  }
+
+  h1 {
+    font-size: 2rem;
+  }
+
+  h2 {
+    font-size: 1.6rem;
+  }
+
+  h3 {
+    font-size: 1.3rem;
+  }
+
+  button, .btn {
+    width: 100%;
+    max-width: 100%;
   }
 }
 

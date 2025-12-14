@@ -15,16 +15,23 @@ export class Login {
   
   loading = false;
   error = '';
+  showContactInfo = false;
 
   async signInWithGoogle() {
     this.loading = true;
     this.error = '';
+    this.showContactInfo = false;
 
     try {
       await this.authService.signInWithGoogle();
       this.router.navigate(['/']);
     } catch (err: any) {
-      this.error = err.message || 'Misslyckades med att logga in med Google';
+      if (err.message === 'NOT_REGISTERED') {
+        this.showContactInfo = true;
+        this.error = 'Du måste registreras av en administratör innan du kan logga in.';
+      } else {
+        this.error = err.message || 'Misslyckades med att logga in med Google';
+      }
       console.error(err);
     } finally {
       this.loading = false;

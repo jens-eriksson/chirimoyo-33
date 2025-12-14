@@ -1,61 +1,11 @@
 <div class="home-container">
-  <section class="gallery-section">
-    <app-property-gallery></app-property-gallery>
-  </section>
+  <app-photos></app-photos>
 
-  <section class="hero-section">
-    <div class="hero-content fade-in">
-      <h1>Välkommen till Chirimoyo 33</h1>
-      <p class="hero-subtitle">Ditt perfekta spanska semesterhem</p>
-      <p class="hero-description">
-        Upplev autentiskt spanskt boende i vår vackra semesterbostad. 
-        Perfekt för familjer och grupper som söker en minnesvärd vistelse i en lugn, solig miljö.
-      </p>
-      <div class="hero-actions">
-        <a routerLink="/booking" class="btn btn-primary">Boka din vistelse</a>
-        <a routerLink="/calendar" class="btn btn-secondary">Se tillgänglighet</a>
-      </div>
-    </div>
-  </section>
+  <app-description></app-description>
 
-  <section class="features-section">
-    <h2>Varför välja Chirimoyo 33?</h2>
-    <div class="features-grid">
-      @for (feature of features; track feature.title) {
-        <div class="feature-card fade-in">
-          <div class="feature-icon">{{ feature.icon }}</div>
-          <h3>{{ feature.title }}</h3>
-          <p>{{ feature.description }}</p>
-        </div>
-      }
-    </div>
-  </section>
+  <app-features [features]="features"></app-features>
 
-  <section class="cta-section">
-    <div class="cta-content">
-      <h2>Redo att uppleva Chirimoyo 33?</h2>
-      <p>Boka dina datum nu och börja planera din perfekta spanska semester</p>
-      <a routerLink="/booking" class="btn btn-primary btn-large">Reservera nu</a>
-    </div>
-  </section>
+  <app-map></app-map>
 
-  <section class="contact-section">
-    <h2>Kontakta oss</h2>
-    <div class="contact-info">
-      <div class="contact-item">
-        <span class="icon">📧</span>
-        <div>
-          <h4>E-post</h4>
-          <a href="mailto:info@chirimoyo33.com">info@chirimoyo33.com</a>
-        </div>
-      </div>
-      <div class="contact-item">
-        <span class="icon">📱</span>
-        <div>
-          <h4>Phone</h4>
-          <a href="tel:+34123456789">+34 123 456 789</a>
-        </div>
-      </div>
-    </div>
-  </section>
+  <app-footer></app-footer>
 </div>

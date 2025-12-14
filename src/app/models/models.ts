@@ -4,6 +4,7 @@ export interface User {
   displayName: string | null;
   photoURL: string | null;
   role: 'admin' | 'customer';
+  theme?: 'light' | 'dark';
 }
 
 export interface Booking {
@@ -13,8 +14,9 @@ export interface Booking {
   userEmail: string;
   checkInDate: Date;
   checkOutDate: Date;
-  guests: number;
-  status: 'pending' | 'confirmed' | 'cancelled';
+  numberOfDays: number;
+  totalPrice: number;
+  payed: boolean;
   message?: string;
   createdAt: Date;
 }

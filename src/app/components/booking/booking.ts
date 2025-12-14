@@ -1,9 +1,10 @@
-import { Component, inject } from '@angular/core';
+import { Component, inject, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
 import { AuthService } from '../../services/auth';
 import { BookingService } from '../../services/booking';
+import { PricingService, PriceRule } from '../../services/pricing';
 import { Booking } from '../../models/models';
 
 @Component({
@@ -12,15 +13,17 @@ import { Booking } from '../../models/models';
   templateUrl: './booking.html',
   styleUrl: './booking.scss'
 })
-export class BookingComponent {
+export class BookingComponent implements OnInit {
   authService = inject(AuthService);
   bookingService = inject(BookingService);
+  pricingService = inject(PricingService);
   router = inject(Router);
+
+  priceRules: PriceRule[] = [];
 
   bookingData = {
     checkInDate: '',
     checkOutDate: '',
-    guests: 1,
     message: ''
   };
 
@@ -28,6 +31,17 @@ export class BookingComponent {
   error = '';
   success = false;
   minDate = new Date().toISOString().split('T')[0];
+
+  ngOnInit() {
+    this.pricingService.getPriceRules().subscribe({
+      next: (rules) => {
+        this.priceRules = rules;
+      },
+      error: (err) => {
+        console.error('Error loading price rules:', err);
+      }
+    });
+  }
 
   async submitBooking() {
     this.error = '';
@@ -58,14 +72,19 @@ export class BookingComponent {
         return;
       }
 
+      // Calculate days and price
+      const numberOfDays = this.pricingService.getNights(checkIn, checkOut);
+      const totalPrice = this.pricingService.calculatePrice(checkIn, checkOut, this.priceRules);
+
       const booking: Omit<Booking, 'id' | 'createdAt'> = {
         userId: user.uid,
         userName: user.displayName || 'Guest',
         userEmail: user.email,
         checkInDate: checkIn,
         checkOutDate: checkOut,
-        guests: this.bookingData.guests,
-        status: 'pending',
+        numberOfDays: numberOfDays,
+        totalPrice: totalPrice,
+        payed: false,
         message: this.bookingData.message
       };
 
@@ -76,7 +95,6 @@ export class BookingComponent {
       this.bookingData = {
         checkInDate: '',
         checkOutDate: '',
-        guests: 1,
         message: ''
       };
 
