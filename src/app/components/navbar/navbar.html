@@ -5,7 +5,14 @@
       <p>29650 Mijas, Málaga, España</p>
     </a>
     
-    <ul class="nav-links">      
+    <button class="mobile-menu-toggle" (click)="toggleMobileMenu()" aria-label="Toggle menu">
+      <mat-icon>{{ mobileMenuOpen ? 'close' : 'menu' }}</mat-icon>
+    </button>
+    
+    <ul class="nav-links" [class.mobile-open]="mobileMenuOpen">
+      <li><a routerLink="/home" routerLinkActive="active" (click)="closeMobileMenu()">Huset</a></li>
+      <li><a routerLink="/things-to-do" routerLinkActive="active" (click)="closeMobileMenu()">Saker att göra</a></li>
+      <li><a routerLink="/booking" routerLinkActive="active" (click)="closeMobileMenu()">Boka</a></li>
       @if (currentUser$ | async; as user) {
         <li class="user-profile">
           <button class="profile-button" (click)="toggleDropdown()">
@@ -19,29 +26,31 @@
             <span class="user-name">{{ user.displayName || user.email }}</span>
             <span class="dropdown-arrow">▾</span>
           </button>
-          @if (dropdownOpen) {
+          @if (dropdownOpen || mobileMenuOpen) {
             <div class="dropdown-menu">
+              <a routerLink="/my-page" (click)="closeDropdown(); closeMobileMenu()" class="dropdown-item">
+                <mat-icon class="dropdown-icon">person</mat-icon>
+                Min Sida
+              </a>
               @if (user.role === 'admin') {
-                <a routerLink="/admin" (click)="closeDropdown()" class="dropdown-item">
-                  <span class="dropdown-icon">⚙️</span>
-                  Adminpanel
+                <a routerLink="/admin" (click)="closeDropdown(); closeMobileMenu()" class="dropdown-item">
+                  <mat-icon class="dropdown-icon">settings</mat-icon>
+                  Administration
                 </a>
-                <div class="dropdown-divider"></div>
               }
+              <div class="dropdown-divider"></div>
               <button (click)="toggleTheme()" class="dropdown-item theme-item">
-                <span class="dropdown-icon">{{ isDarkMode ? '☀️' : '🌙' }}</span>
+                <mat-icon class="dropdown-icon">{{ isDarkMode ? 'light_mode' : 'dark_mode' }}</mat-icon>
                 {{ isDarkMode ? 'Ljust läge' : 'Mörkt läge' }}
               </button>
               <div class="dropdown-divider"></div>
               <button (click)="logout()" class="dropdown-item logout-item">
-                <span class="dropdown-icon">🚺</span>
+                <mat-icon class="dropdown-icon">logout</mat-icon>
                 Logga ut
               </button>
             </div>
           }
         </li>
-      } @else {
-        <li><a routerLink="/login" routerLinkActive="active" class="btn-login">Logga in</a></li>
       }
     </ul>
   </div>

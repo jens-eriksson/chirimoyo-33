@@ -60,24 +60,32 @@ export class BookingService {
   getUserBookings(userId: string): Observable<Booking[]> {
     const q = query(
       this.bookingsCollection, 
-      where('userId', '==', userId),
-      orderBy('createdAt', 'desc')
+      where('userId', '==', userId)
     );
     
-    return from(getDocs(q)).pipe(
-      map(snapshot => 
-        snapshot.docs.map(doc => {
-          const data = doc.data();
-          return {
-            id: doc.id,
-            ...data,
-            checkInDate: data['checkInDate'].toDate(),
-            checkOutDate: data['checkOutDate'].toDate(),
-            createdAt: data['createdAt'].toDate()
-          } as Booking;
-        })
-      )
-    );
+    return new Observable(observer => {
+      const unsubscribe = onSnapshot(q,
+        snapshot => {
+          const bookings = snapshot.docs.map(doc => {
+            const data = doc.data();
+            return {
+              id: doc.id,
+              ...data,
+              checkInDate: data['checkInDate'].toDate(),
+              checkOutDate: data['checkOutDate'].toDate(),
+              createdAt: data['createdAt'].toDate()
+            } as Booking;
+          });
+          // Sort by createdAt in memory instead of in the query
+          bookings.sort((a, b) => b.createdAt.getTime() - a.createdAt.getTime());
+          observer.next(bookings);
+        },
+        error => {
+          observer.error(error);
+        }
+      );
+      return () => unsubscribe();
+    });
   }
 
   async updateBookingStatus(bookingId: string, status: 'pending' | 'confirmed' | 'cancelled'): Promise<void> {

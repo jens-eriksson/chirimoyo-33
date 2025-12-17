@@ -1,11 +1,17 @@
 import { Component, OnInit, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { MatDatepickerModule } from '@angular/material/datepicker';
+import { MatInputModule } from '@angular/material/input';
+import { MatFormFieldModule } from '@angular/material/form-field';
+import { MatIconModule } from '@angular/material/icon';
+import { provideNativeDateAdapter } from '@angular/material/core';
 import { PricingService, PriceRule } from '../../../services/pricing';
 
 @Component({
   selector: 'app-admin-pricing',
-  imports: [CommonModule, FormsModule],
+  imports: [CommonModule, FormsModule, MatDatepickerModule, MatInputModule, MatFormFieldModule, MatIconModule],
+  providers: [provideNativeDateAdapter()],
   templateUrl: './admin-pricing.html',
   styleUrl: './admin-pricing.scss'
 })
@@ -20,10 +26,15 @@ export class AdminPricing implements OnInit {
   priceRuleSuccess = '';
   priceRuleLoading = false;
   
-  newPriceRule = {
+  newPriceRule: {
+    name: string;
+    startDate: Date | null;
+    endDate: Date | null;
+    dailyRate: number;
+  } = {
     name: '',
-    startDate: '',
-    endDate: '',
+    startDate: null,
+    endDate: null,
     dailyRate: 0
   };
 
@@ -58,8 +69,8 @@ export class AdminPricing implements OnInit {
     this.editingPriceRule = rule;
     this.newPriceRule = {
       name: rule.name,
-      startDate: rule.startDate,
-      endDate: rule.endDate,
+      startDate: new Date(rule.startDate),
+      endDate: new Date(rule.endDate),
       dailyRate: rule.dailyRate
     };
     this.showPriceRuleForm = true;
@@ -68,8 +79,8 @@ export class AdminPricing implements OnInit {
   resetPriceRuleForm() {
     this.newPriceRule = {
       name: '',
-      startDate: '',
-      endDate: '',
+      startDate: null,
+      endDate: null,
       dailyRate: 0
     };
     this.priceRuleError = '';
@@ -93,7 +104,14 @@ export class AdminPricing implements OnInit {
     this.priceRuleLoading = true;
 
     try {
-      await this.pricingService.createPriceRule(this.newPriceRule);
+      const ruleData = {
+        name: this.newPriceRule.name,
+        startDate: this.newPriceRule.startDate.toISOString().split('T')[0],
+        endDate: this.newPriceRule.endDate.toISOString().split('T')[0],
+        dailyRate: this.newPriceRule.dailyRate
+      };
+
+      await this.pricingService.createPriceRule(ruleData);
       this.priceRuleSuccess = 'Prisregel skapad!';
       this.resetPriceRuleForm();
       this.showPriceRuleForm = false;
@@ -127,7 +145,14 @@ export class AdminPricing implements OnInit {
     this.priceRuleLoading = true;
 
     try {
-      await this.pricingService.updatePriceRule(this.editingPriceRule.id, this.newPriceRule);
+      const ruleData = {
+        name: this.newPriceRule.name,
+        startDate: this.newPriceRule.startDate.toISOString().split('T')[0],
+        endDate: this.newPriceRule.endDate.toISOString().split('T')[0],
+        dailyRate: this.newPriceRule.dailyRate
+      };
+
+      await this.pricingService.updatePriceRule(this.editingPriceRule.id, ruleData);
       this.priceRuleSuccess = 'Prisregel uppdaterad!';
       this.resetPriceRuleForm();
       this.showPriceRuleForm = false;

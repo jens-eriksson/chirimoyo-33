@@ -1,7 +1,11 @@
 <div class="pricing-section">
   <div class="section-header">
     <button class="btn-add" (click)="togglePriceRuleForm()">
-      {{ showPriceRuleForm ? 'Avbryt' : '+ Lägg till' }}
+      @if (showPriceRuleForm) {
+        <mat-icon>close</mat-icon> Avbryt
+      } @else {
+        <mat-icon>add</mat-icon> Lägg till
+      }
     </button>
   </div>
 
@@ -29,21 +33,21 @@
 
       <div class="form-row">
         <div class="form-group">
-          <label for="priceStartDate">Startdatum</label>
-          <input 
-            type="date" 
-            id="priceStartDate"
-            [(ngModel)]="newPriceRule.startDate"
-            [disabled]="priceRuleLoading">
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Startdatum</mat-label>
+            <input matInput [matDatepicker]="startPicker" [(ngModel)]="newPriceRule.startDate" name="startDate" [disabled]="priceRuleLoading">
+            <mat-datepicker-toggle matIconSuffix [for]="startPicker"></mat-datepicker-toggle>
+            <mat-datepicker #startPicker></mat-datepicker>
+          </mat-form-field>
         </div>
 
         <div class="form-group">
-          <label for="priceEndDate">Slutdatum</label>
-          <input 
-            type="date" 
-            id="priceEndDate"
-            [(ngModel)]="newPriceRule.endDate"
-            [disabled]="priceRuleLoading">
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Slutdatum</mat-label>
+            <input matInput [matDatepicker]="endPicker" [(ngModel)]="newPriceRule.endDate" name="endDate" [disabled]="priceRuleLoading">
+            <mat-datepicker-toggle matIconSuffix [for]="endPicker"></mat-datepicker-toggle>
+            <mat-datepicker #endPicker></mat-datepicker>
+          </mat-form-field>
         </div>
       </div>
 
@@ -84,20 +88,20 @@
             <div class="price-rule-info">
               <h3>{{ rule.name }}</h3>
               <div class="price-rule-dates">
-                <span class="material-symbols-outlined">calendar_month</span>
+                <mat-icon>calendar_today</mat-icon>
                 <span>{{ rule.startDate }} → {{ rule.endDate }}</span>
               </div>
               <div class="price-rule-rate">
-                <span class="amount">{{ rule.dailyRate }} SEK</span>
+                <span class="amount">{{ rule.dailyRate | number:'1.0-0' }} SEK</span>
                 <span class="per-night">per natt</span>
               </div>
             </div>
             <div class="price-rule-actions">
               <button class="btn-edit" (click)="editPriceRule(rule)">
-                <span class="material-symbols-outlined">edit</span>
+                <mat-icon>edit</mat-icon>
               </button>
               <button class="btn-delete" (click)="deletePriceRule(rule.id!)">
-                <span class="material-symbols-outlined">delete</span>
+                <mat-icon>delete</mat-icon>
               </button>
             </div>
           </div>

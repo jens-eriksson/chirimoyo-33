@@ -160,11 +160,15 @@
 
 @media (max-width: 768px) {
   .calendar-container {
-    padding: 0.75rem;
+    padding: 0.25rem;
+    max-width: 100%;
+    overflow-x: hidden;
   }
   
   .calendar-card {
-    padding: 1rem;
+    padding: 0.5rem;
+    max-width: 100%;
+    box-sizing: border-box;
     
     h2 {
       font-size: 1.5rem;
@@ -184,22 +188,43 @@
       font-size: 0.9rem;
     }
   }
+
+  .calendar-controls {
+    margin-bottom: 1rem;
+    
+    h2 {
+      font-size: 1.1rem;
+    }
+    
+    .btn-nav {
+      width: 35px;
+      height: 35px;
+      font-size: 1.4rem;
+    }
+  }
   
   .calendar-grid {
-    gap: 2px;
+    gap: 1px;
+    max-width: 100%;
+    box-sizing: border-box;
   }
   
   .day-name {
-    font-size: 0.75rem;
-    padding: 0.4rem 0;
+    font-size: 0.65rem;
+    padding: 0.2rem 0;
   }
   
   .calendar-day {
-    min-height: 45px;
-    padding: 0.25rem;
+    min-height: 35px;
+    aspect-ratio: 1;
+    padding: 0.1rem;
     
     .day-number {
-      font-size: 0.8rem;
+      font-size: 0.7rem;
+    }
+
+    &.booked::after {
+      font-size: 1.5rem;
     }
   }
   
@@ -211,9 +236,9 @@
     .legend-item {
       font-size: 0.85rem;
       
-      .color-box {
-        width: 16px;
-        height: 16px;
+      .legend-color {
+        width: 20px;
+        height: 20px;
       }
     }
   }

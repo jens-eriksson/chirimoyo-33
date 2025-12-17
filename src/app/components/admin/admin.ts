@@ -34,7 +34,7 @@ export class Admin implements OnInit {
     { id: 'images' as const, label: 'Bilder' },
     { id: 'description' as const, label: 'Beskrivning' },
     { id: 'features' as const, label: 'Egenskaper' },
-    { id: 'pricing' as const, label: 'Priser' },
+    { id: 'pricing' as const, label: 'Prislista' },
     { id: 'bookings' as const, label: 'Bokningar' },
     { id: 'users' as const, label: 'Användare' }
   ];
@@ -46,9 +46,19 @@ export class Admin implements OnInit {
   selectTab(tabId: typeof this.activeTab) {
     this.activeTab = tabId;
     this.showMobileMenu = false;
+    // Save the selected tab to localStorage
+    localStorage.setItem('admin-last-tab', tabId);
   }
 
   async ngOnInit() {
+    // Restore last selected tab from localStorage before checking auth
+    const savedTab = localStorage.getItem('admin-last-tab') as typeof this.activeTab;
+    if (savedTab && this.tabs.some(tab => tab.id === savedTab)) {
+      this.activeTab = savedTab;
+    } else {
+      this.activeTab = 'images'; // Default to Bilder
+    }
+    
     // Check if user is admin
     this.authService.currentUser$.subscribe(async user => {
       if (!user) {

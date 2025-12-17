@@ -1,11 +1,11 @@
 @use 'sass:color';
 
 .navbar {
-  background-color: rgba(255, 255, 255, 0.8);
+  background-color: var(--background-component);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   box-shadow: var(--shadow);
-  border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+  border-bottom: 1px solid var(--border-color);
   padding: 1rem 0;
   position: sticky;
   top: 0;
@@ -14,9 +14,20 @@
   transition: all 0.3s ease;
 }
 
-[data-theme="dark"] .navbar {
-  background-color: rgba(31, 41, 55, 0.8);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+[data-theme="dark"] .navbar,
+html[data-theme="dark"] .navbar {
+  background-color: var(--background-color);
+  border-bottom: 1px solid var(--border-color);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .navbar {
+    background-color: var(--background-color) !important;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.5), 0 1px 2px -1px rgba(0, 0, 0, 0.5);
+  }
 }
 
 .nav-container {
@@ -60,7 +71,6 @@
     &:hover {
       background-color: var(--hover-bg);
       color: var(--primary-color);
-      transform: translateY(-1px);
     }
     
     &.active {
@@ -82,6 +92,21 @@
   }
 }
 
+.mobile-menu-toggle {
+  display: none;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0.5rem;
+  color: var(--text-color);
+  
+  mat-icon {
+    font-size: 1.75rem;
+    width: 1.75rem;
+    height: 1.75rem;
+  }
+}
+
 .user-profile {
   position: relative;
   
@@ -99,7 +124,8 @@
     font-family: inherit;
     
     &:hover {
-      background-color: var(--background-color);
+      background-color: var(--hover-bg);
+      color: var(--primary-color);
     }
     
     .user-avatar {
@@ -216,44 +242,124 @@
   }
 
   .nav-container {
-    padding: 0 1rem;
-    gap: 1rem;
+    padding: 0 1rem !important;
+    position: relative;
+    width: 100% !important;
+    margin: 0;
+    overflow: visible !important;
+    display: block !important;
+    text-align: right;
   }
 
-  .logo h2 {
-    font-size: 1.4rem;
+  .logo {
+    display: none !important;
+  }
+  
+  .mobile-menu-toggle {
+    display: inline-block !important;
+    float: none !important;
+    margin: 0;
+    width: auto !important;
   }
   
   .nav-links {
-    gap: 0.75rem;
-    font-size: 0.85rem;
-    flex-wrap: wrap;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    background-color: var(--card-bg);
+    border-top: 1px solid var(--border-color);
+    box-shadow: var(--shadow-lg);
+    padding: 1rem;
+    gap: 0;
+    margin-top: 1rem;
+    max-height: 0;
+    overflow: hidden;
+    opacity: 0;
+    transition: all 0.3s ease;
+    
+    &.mobile-open {
+      max-height: 500px;
+      opacity: 1;
+    }
+    
+    li {
+      width: 100%;
+      border-bottom: 1px solid var(--border-color);
+      
+      &:last-child {
+        border-bottom: none;
+      }
+    }
     
     a {
-      padding: 0.5rem 0.75rem;
-      font-size: 0.85rem;
+      width: 100%;
+      padding: 1rem;
+      font-size: 1rem;
+      text-align: left;
+      border-radius: 0;
     }
   }
   
   .user-profile {
+    width: 100%;
+    border-bottom: none !important;
+    display: flex !important;
+    flex-direction: column !important;
+    
     .profile-button {
-      padding: 0.5rem 0.75rem;
-      font-size: 0.85rem;
+      width: 100%;
+      padding: 1rem;
+      justify-content: flex-start;
+      border-radius: 0;
+      text-align: left;
+      background-color: transparent;
+      cursor: default;
+      pointer-events: none;
+      display: flex !important;
+      align-items: center;
+      gap: 0.5rem;
       
       .user-name {
-        display: none;
+        display: block;
+        max-width: none;
       }
       
-      .user-avatar {
+      .user-avatar,
+      .user-avatar-placeholder {
         width: 32px;
         height: 32px;
+        display: block;
+      }
+      
+      .dropdown-arrow {
+        display: none;
       }
     }
     
     .dropdown-menu {
-      right: 0;
-      min-width: 200px;
-      font-size: 0.9rem;
+      position: static;
+      box-shadow: none;
+      border: none;
+      border-radius: 0;
+      margin-top: 0;
+      padding: 0;
+      display: flex !important;
+      flex-direction: column !important;
+      width: 100%;
+      
+      .dropdown-item {
+        padding: 1rem;
+        padding-left: 3rem;
+        font-weight: 400;
+        width: 100%;
+        text-align: left;
+      }
+      
+      .dropdown-divider {
+        display: none;
+      }
     }
   }
 }

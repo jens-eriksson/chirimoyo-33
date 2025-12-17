@@ -1,20 +1,23 @@
 import { Component, inject, HostListener, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { RouterLink, RouterLinkActive } from '@angular/router';
+import { RouterLink, Router } from '@angular/router';
+import { MatIconModule } from '@angular/material/icon';
 import { AuthService } from '../../services/auth';
 import { Observable } from 'rxjs';
 import { User } from '../../models/models';
 
 @Component({
   selector: 'app-navbar',
-  imports: [CommonModule, RouterLink, RouterLinkActive],
+  imports: [CommonModule, RouterLink, MatIconModule],
   templateUrl: './navbar.html',
   styleUrl: './navbar.scss'
 })
 export class Navbar implements OnInit {
   authService = inject(AuthService);
+  router = inject(Router);
   currentUser$: Observable<User | null> = this.authService.currentUser$;
   dropdownOpen = false;
+  mobileMenuOpen = false;
   isDarkMode = false;
   currentUser: User | null = null;
 
@@ -80,8 +83,17 @@ export class Navbar implements OnInit {
     this.dropdownOpen = false;
   }
 
+  toggleMobileMenu() {
+    this.mobileMenuOpen = !this.mobileMenuOpen;
+  }
+
+  closeMobileMenu() {
+    this.mobileMenuOpen = false;
+  }
+
   async logout() {
     this.dropdownOpen = false;
+    this.router.navigate(['/login']);
     await this.authService.signOut();
   }
 }

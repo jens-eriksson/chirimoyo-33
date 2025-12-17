@@ -1,0 +1,15 @@
+.things-to-do-section {
+  padding: 2rem;
+  
+  h2 {
+    margin-bottom: 2rem;
+    color: var(--text-color);
+  }
+  
+  .content {
+    background-color: var(--card-bg);
+    padding: 2rem;
+    border-radius: 12px;
+    box-shadow: var(--shadow-sm);
+  }
+}

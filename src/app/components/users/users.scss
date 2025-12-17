@@ -36,7 +36,7 @@
   background-color: var(--card-bg);
   border-radius: 12px;
   padding: 1.5rem;
-  box-shadow: 0 2px 10px var(--shadow);
+  box-shadow: var(--shadow-md);
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -44,7 +44,7 @@
   transition: all 0.3s ease;
   
   &:hover {
-    box-shadow: 0 4px 20px var(--shadow);
+    box-shadow: var(--shadow-lg);
     transform: translateY(-2px);
   }
   

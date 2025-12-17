@@ -1,11 +1,13 @@
 import { Component, OnInit, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { MatIconModule } from '@angular/material/icon';
 import { FeaturesService, Feature } from '../../../services/features';
+import { ConfirmModal } from '../../confirm-modal/confirm-modal';
 
 @Component({
   selector: 'app-admin-features',
-  imports: [CommonModule, FormsModule],
+  imports: [CommonModule, FormsModule, MatIconModule, ConfirmModal],
   templateUrl: './admin-features.html',
   styleUrl: './admin-features.scss'
 })
@@ -19,6 +21,9 @@ export class AdminFeatures implements OnInit {
   featureError = '';
   featureSuccess = '';
   featureLoading = false;
+
+  showDeleteFeatureModal = false;
+  featureToDelete: Feature | null = null;
   
   newFeature = {
     icon: '',
@@ -98,12 +103,15 @@ export class AdminFeatures implements OnInit {
   }
 
   async deleteFeature(feature: Feature) {
-    if (!confirm(`Är du säker på att du vill radera "${feature.title}"?`)) {
-      return;
-    }
+    this.featureToDelete = feature;
+    this.showDeleteFeatureModal = true;
+  }
+
+  async onConfirmDeleteFeature() {
+    if (!this.featureToDelete) return;
 
     try {
-      await this.featuresService.deleteFeature(feature.id!);
+      await this.featuresService.deleteFeature(this.featureToDelete.id!);
       this.featureSuccess = 'Egenskapen raderades!';
       this.loadFeatures();
 
@@ -112,6 +120,14 @@ export class AdminFeatures implements OnInit {
       }, 3000);
     } catch (err: any) {
       this.featureError = 'Misslyckades: ' + (err.message || 'Okänt fel');
+    } finally {
+      this.showDeleteFeatureModal = false;
+      this.featureToDelete = null;
     }
+  }
+
+  onCancelDeleteFeature() {
+    this.showDeleteFeatureModal = false;
+    this.featureToDelete = null;
   }
 }

@@ -1,77 +1,120 @@
 <div class="booking-container">
   <div class="booking-header">
     <h1>Boka din vistelse</h1>
-    <p>Reservera dina datum på Chirimoyo 33</p>
   </div>
 
   @if (success) {
-    <div class="success-message fade-in">
-      <h3>✓ Bokningsförfrågan skickad!</h3>
-      <p>Din bokningsförfrågan har tagits emot. Vi kontaktar dig inom kort för att bekräfta din reservation.</p>
-    </div>
+  <div class="success-message fade-in">
+    <h3><mat-icon>check_circle</mat-icon> Bokningsförfrågan skickad!</h3>
+    <p>Din bokningsförfrågan har tagits emot. Vi kontaktar dig inom kort för att bekräfta din reservation.</p>
+  </div>
   }
 
   @if (error) {
-    <div class="error-message fade-in">
-      <p>{{ error }}</p>
-    </div>
+  <div class="error-message fade-in">
+    <p>{{ error }}</p>
+  </div>
   }
 
-  <div class="booking-card">
-    <form (ngSubmit)="submitBooking()" #bookingForm="ngForm">
-      <div class="form-group">
-        <label for="checkIn">Incheckningsdatum *</label>
-        <input 
-          type="date" 
-          id="checkIn"
-          name="checkIn"
-          [(ngModel)]="bookingData.checkInDate"
-          [min]="minDate"
-          required>
+  <div class="booking-layout">
+    <!-- Calendar Section -->
+    <div class="calendar-section">
+      <div class="calendar-header">
+        <button type="button" class="month-nav" (click)="previousMonth()">
+          <mat-icon>chevron_left</mat-icon>
+        </button>
+        <h3>{{ getMonthName() }}</h3>
+        <button type="button" class="month-nav" (click)="nextMonth()">
+          <mat-icon>chevron_right</mat-icon>
+        </button>
       </div>
 
-      <div class="form-group">
-        <label for="checkOut">Utcheckningsdatum *</label>
-        <input 
-          type="date" 
-          id="checkOut"
-          name="checkOut"
-          [(ngModel)]="bookingData.checkOutDate"
-          [min]="bookingData.checkInDate || minDate"
-          required>
-      </div>
+      <div class="calendar-grid">
+        <div class="calendar-weekday">Mån</div>
+        <div class="calendar-weekday">Tis</div>
+        <div class="calendar-weekday">Ons</div>
+        <div class="calendar-weekday">Tor</div>
+        <div class="calendar-weekday">Fre</div>
+        <div class="calendar-weekday">Lör</div>
+        <div class="calendar-weekday">Sön</div>
 
-      <div class="form-group">
-        <label for="message">Speciella önskemål (Valfritt)</label>
-        <textarea 
-          id="message"
-          name="message"
-          [(ngModel)]="bookingData.message"
-          rows="4"
-          placeholder="Några speciella krav eller önskemål?"></textarea>
-      </div>
-
-      <button 
-        type="submit" 
-        class="btn-primary btn-submit"
-        [disabled]="loading || !bookingForm.valid">
-        @if (loading) {
-          <span class="loading"></span>
-        } @else {
-          Skicka bokningsförfrågan
+        @for (day of calendarDays; track day.date.getTime()) {
+        <button type="button" class="calendar-day" [class.other-month]="!day.isCurrentMonth"
+          [class.available]="day.isAvailable && day.isCurrentMonth && !day.isPast && !day.isInvalidForSelection" [class.booked]="day.isBooked"
+          [class.selected]="day.isSelected" [class.in-range]="day.isInRange" [class.past]="day.isPast"
+          [class.invalid]="day.isInvalidForSelection"
+          [class.today]="day.isToday" [disabled]="!day.isAvailable || !day.isCurrentMonth || day.isPast || day.isInvalidForSelection"
+          (click)="selectDate(day)">
+          <span class="day-number">{{ day.date.getDate() }}</span>
+          @if (day.dailyRate && day.isCurrentMonth && !day.isPast) {
+          <span class="day-rate">{{ day.dailyRate | number:'1.0-0':'sv-SE' }} kr</span>
+          }
+        </button>
         }
-      </button>
-    </form>
+      </div>
 
-    <div class="booking-info">
-      <h3>Viktig information</h3>
-      <ul>
-        <li>Alla bokningar är beroende av tillgänglighet</li>
-        <li>Du kommer att få en bekräftelse via e-post inom 24 timmar</li>
-        <li>Incheckningstid: 15:00</li>
-        <li>Utcheckningstid: 11:00</li>
-        <li>För frågor, kontakta oss direkt</li>
-      </ul>
+      <div class="calendar-legend">
+        <div class="legend-item">
+          <span class="legend-dot available"></span>
+          <span>Tillgänglig</span>
+        </div>
+        <div class="legend-item">
+          <span class="legend-dot selected"></span>
+          <span>Vald</span>
+        </div>
+        <div class="legend-item">
+          <span class="legend-dot booked"></span>
+          <span>Bokad</span>
+        </div>
+      </div>
+
+      <!-- Selected Dates Display -->
+
+      <div class="selected-dates">
+        <h4>Valda datum</h4>
+        <div class="date-display">
+          <div class="date-item">
+            <span class="label">Incheckning:</span>
+            <span class="value">{{ bookingData.checkInDate ? (bookingData.checkInDate | date:'d MMM yyyy':'':'sv-SE') :
+              '-' }}</span>
+          </div>
+          <div class="date-item">
+            <span class="label">Utcheckning:</span>
+            <span class="value">{{ bookingData.checkOutDate ? (bookingData.checkOutDate | date:'d MMM yyyy':'':'sv-SE')
+              : '-' }}</span>
+          </div>
+        </div>
+
+        <div class="total-price">
+          <div class="nights-count">
+            {{ getNumberOfNights() }} {{ getNumberOfNights() === 1 ? 'natt' : 'nätter' }}
+          </div>
+          <div class="price-amount">
+            <span class="label">Totalt pris:</span>
+            <span class="value">{{ getTotalPrice() | number:'1.0-0':'sv-SE' }} kr</span>
+          </div>
+        </div>
+
+        <button 
+          type="button" 
+          class="btn-primary btn-checkout"
+          [disabled]="!bookingData.checkInDate || !bookingData.checkOutDate"
+          (click)="proceedToCheckout()">
+          <mat-icon>shopping_cart</mat-icon> Till kassan
+        </button>
+
+      </div>
+
+
+      <div class="booking-info">
+        <h3>Viktig information</h3>
+        <ul>
+          <li>Du kommer att få en bekräftelse via e-post inom 24 timmar</li>
+          <li>Incheckningstid: 15:00</li>
+          <li>Utcheckningstid: 11:00</li>
+          <li>Du kan avboka med full återbetalning upp till två veckor innan ankomst</li>
+        </ul>
+      </div>
     </div>
   </div>
 </div>

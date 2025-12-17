@@ -1,0 +1,217 @@
+@use 'sass:color';
+
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  padding: 1rem;
+  
+  @media (max-width: 640px) {
+    padding: 0;
+    align-items: flex-end;
+  }
+}
+
+.modal-content {
+  background-color: var(--card-bg);
+  border-radius: 12px;
+  max-width: 700px;
+  width: 90%;
+  max-height: 90vh;
+  overflow-y: auto;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+  
+  @media (max-width: 640px) {
+    width: 100%;
+    max-height: 95vh;
+    border-bottom-left-radius: 0;
+    border-bottom-right-radius: 0;
+  }
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.5rem 2rem;
+  border-bottom: 1px solid var(--border-color);
+  
+  @media (max-width: 640px) {
+    padding: 1.25rem;
+  }
+  
+  h3 {
+    margin: 0;
+    color: var(--text-color);
+    
+    @media (max-width: 640px) {
+      font-size: 1.25rem;
+    }
+  }
+  
+  .btn-close {
+    background: transparent;
+    border: none;
+    font-size: 2rem;
+    line-height: 1;
+    color: var(--text-light);
+    cursor: pointer;
+    padding: 0;
+    width: 2rem;
+    height: 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    
+    &:hover {
+      color: var(--text-color);
+    }
+  }
+}
+
+.booking-form {
+  padding: 0 2rem 2rem 2rem;
+  
+  @media (max-width: 640px) {
+    padding: 0 1.25rem 1.5rem 1.25rem;
+  }
+  
+  .form-group {
+    margin-bottom: 1.5rem;
+    
+    &:last-of-type {
+      margin-bottom: 0;
+    }
+    
+    label:not(.checkbox-label) {
+      display: block;
+      margin-bottom: 0.5rem;
+      font-weight: 600;
+      color: var(--text-color);
+    }
+    
+    input, textarea, select {
+      width: 100%;
+      padding: 0.75rem 1rem;
+      border: 2px solid var(--border-color);
+      border-radius: 12px;
+      font-size: 1rem;
+      background-color: var(--card-bg);
+      color: var(--text-color);
+      font-family: inherit;
+      
+      &:focus {
+        outline: none;
+        border-color: var(--primary-color);
+        box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.1);
+      }
+      
+      &:hover:not(:focus) {
+        border-color: color.adjust(#E5E7EB, $lightness: -10%);
+      }
+      
+      &:disabled {
+        opacity: 0.6;
+        cursor: not-allowed;
+      }
+    }
+    
+    textarea {
+      resize: vertical;
+      min-height: 80px;
+    }
+
+    .full-width {
+      width: 100%;
+    }
+  }
+  
+  .form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    
+    @media (max-width: 640px) {
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+    }
+  }
+  
+  .price-display {
+    background-color: rgba(245, 158, 11, 0.1);
+    border: 2px solid var(--primary-color);
+    border-radius: 12px;
+    padding: 1rem 1.5rem;
+    margin-bottom: 1.5rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    
+    .price-label {
+      font-weight: 600;
+      color: var(--text-color);
+    }
+    
+    .price-amount {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--primary-color);
+    }
+  }
+  
+  .form-actions {
+    display: flex;
+    gap: 1rem;
+    justify-content: flex-end;
+    margin-top: 2rem;
+    
+    @media (max-width: 640px) {
+      flex-direction: column-reverse;
+    }
+    
+    button {
+      padding: 0.75rem 2rem;
+      border: none;
+      border-radius: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      font-size: 1rem;
+      
+      @media (max-width: 640px) {
+        width: 100%;
+        padding: 1rem;
+      }
+      
+      &:disabled {
+        opacity: 0.6;
+        cursor: not-allowed;
+      }
+    }
+    
+    .btn-cancel {
+      background-color: var(--background-color);
+      color: var(--text-color);
+      border: 2px solid var(--border-color);
+      
+      &:hover:not(:disabled) {
+        background-color: var(--hover-bg);
+      }
+    }
+    
+    .btn-save {
+      background-color: var(--primary-color);
+      color: white;
+      
+      &:hover:not(:disabled) {
+        background-color: var(--primary-dark);
+      }
+    }
+  }
+}

@@ -1,0 +1,39 @@
+<div class="gallery-container">
+  @if (isLoading) {
+    <div class="loading-container">
+      <div class="spinner"></div>
+      <p>Laddar bilder...</p>
+    </div>
+  }
+
+  @if (!isLoading) {
+    <div class="main-gallery">
+      <div class="main-image-container" (click)="openGallery()">
+        <button class="nav-btn prev" (click)="prevImage(); $event.stopPropagation()" aria-label="Previous image">&lsaquo;</button>
+        <img 
+          [src]="selectedImage" 
+          alt="Chirimoyo 33 Property" 
+          class="main-image fade-in" 
+          [class.floor-plan-image]="currentCategory === 'floor-plans'" 
+          loading="eager"
+          decoding="async"
+          style="cursor: pointer;">
+        <button class="nav-btn next" (click)="nextImage(); $event.stopPropagation()" aria-label="Next image">&rsaquo;</button>
+      </div>
+      <div class="category-buttons">
+        <button 
+          class="category-btn" 
+          [class.active]="currentCategory === 'images'"
+          (click)="switchCategory('images')">
+          Bilder
+        </button>
+        <button 
+          class="category-btn" 
+          [class.active]="currentCategory === 'floor-plans'"
+          (click)="switchCategory('floor-plans')">
+          Planlösning
+        </button>
+      </div>
+    </div>
+  }
+</div>

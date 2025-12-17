@@ -1,6 +1,6 @@
 .features-section {
-  padding: 5rem 2rem;
-  background-color: var(--white);
+  padding: 2rem 2rem 5rem 2rem;
+  background-color: var(--background-component);
   
   h2 {
     text-align: center;
@@ -19,15 +19,25 @@
 }
 
 .feature-card {
-  background-color: var(--background-color);
+  background: linear-gradient(135deg, #f3f4f6 0%, #e5e7eb 100%);
   padding: 2.5rem;
   border-radius: 12px;
   text-align: center;
   transition: transform 0.3s ease, box-shadow 0.3s ease;
+  border: 1px solid var(--border-color);
+  
+  [data-theme="dark"] & {
+    background: linear-gradient(135deg, #1f2937 0%, #111827 100%);
+    
+    &:hover {
+      background: linear-gradient(135deg, #374151 0%, #1f2937 100%);
+    }
+  }
   
   &:hover {
     transform: translateY(-8px);
     box-shadow: 0 8px 25px var(--shadow);
+    background: linear-gradient(135deg, #e5e7eb 0%, #d1d5db 100%);
   }
   
   .feature-icon {
@@ -36,8 +46,10 @@
   }
   
   h3 {
-    color: var(--text-color);
+    color: #111827;
     margin-bottom: 0.5rem;
+    font-size: 1.25rem;
+    font-weight: 700;
   }
   
   p {

@@ -1,17 +1,19 @@
 import { Component, OnInit, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { MatIconModule } from '@angular/material/icon';
 import { Storage, ref, uploadBytes, listAll, getDownloadURL, deleteObject } from '@angular/fire/storage';
 import { ConfirmModal } from '../../confirm-modal/confirm-modal';
 
 @Component({
   selector: 'app-admin-images',
-  imports: [CommonModule, ConfirmModal],
+  imports: [CommonModule, ConfirmModal, MatIconModule],
   templateUrl: './admin-images.html',
   styleUrl: './admin-images.scss'
 })
 export class AdminImages implements OnInit {
   storage = inject(Storage);
   
+  activeTab: 'photos' | 'floor-plans' = 'photos';
   uploadingPhotos = false;
   uploadingFloorPlans = false;
   uploadError = '';
@@ -27,6 +29,10 @@ export class AdminImages implements OnInit {
 
   ngOnInit() {
     this.loadImages();
+  }
+
+  switchTab(tab: 'photos' | 'floor-plans') {
+    this.activeTab = tab;
   }
 
   async onPhotosSelected(event: Event) {

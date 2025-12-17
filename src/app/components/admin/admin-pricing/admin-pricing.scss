@@ -21,6 +21,15 @@
       font-weight: 600;
       cursor: pointer;
       transition: all 0.2s;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+
+      mat-icon {
+        font-size: 1.25rem;
+        width: 1.25rem;
+        height: 1.25rem;
+      }
       
       &:hover {
         background-color: var(--primary-dark);
@@ -33,7 +42,7 @@
     padding: 2rem;
     border-radius: 12px;
     margin-bottom: 2rem;
-    box-shadow: 0 2px 8px var(--shadow);
+    box-shadow: var(--shadow-md);
     
     h3 {
       margin-top: 0;
@@ -44,6 +53,10 @@
     .form-group {
       margin-bottom: 1.5rem;
       
+      .full-width {
+        width: 100%;
+      }
+
       label {
         display: block;
         margin-bottom: 0.5rem;
@@ -116,15 +129,13 @@
     background-color: var(--card-bg);
     padding: 1.5rem;
     border-radius: 12px;
-    box-shadow: 0 2px 8px var(--shadow);
+    box-shadow: var(--shadow-md);
     display: flex;
     justify-content: space-between;
     align-items: center;
-    transition: transform 0.2s;
 
     &:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 4px 16px var(--shadow);
+      box-shadow: var(--shadow-lg);
     }
 
     .price-rule-info {
@@ -142,8 +153,10 @@
         color: var(--text-light);
         margin-bottom: 0.5rem;
 
-        .material-symbols-outlined {
+        mat-icon {
           font-size: 1.2rem;
+          width: 1.2rem;
+          height: 1.2rem;
         }
       }
 
@@ -180,14 +193,22 @@
         justify-content: center;
         cursor: pointer;
         transition: all 0.2s;
+        padding: 0;
 
-        .material-symbols-outlined {
-          font-size: 1.3rem;
+        mat-icon {
+          font-size: 1.5rem;
+          width: 1.5rem;
+          height: 1.5rem;
+          line-height: 1.5rem;
         }
       }
 
       .btn-edit {
         color: var(--primary-color);
+
+        mat-icon {
+          color: var(--primary-color);
+        }
 
         &:hover {
           background-color: rgba(var(--primary-color-rgb), 0.1);
@@ -196,6 +217,10 @@
 
       .btn-delete {
         color: #f44336;
+
+        mat-icon {
+          color: #f44336;
+        }
 
         &:hover {
           background-color: rgba(244, 67, 54, 0.1);

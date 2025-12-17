@@ -1,4 +1,19 @@
 <div class="images-management">
+  <div class="image-tabs">
+    <button 
+      class="tab-button" 
+      [class.active]="activeTab === 'photos'"
+      (click)="switchTab('photos')">
+      Fastighetsbilder ({{ photos.length }})
+    </button>
+    <button 
+      class="tab-button" 
+      [class.active]="activeTab === 'floor-plans'"
+      (click)="switchTab('floor-plans')">
+      Planlösningar ({{ floorPlans.length }})
+    </button>
+  </div>
+
   @if (uploadError) {
     <div class="error-message">{{ uploadError }}</div>
   }
@@ -15,10 +30,10 @@
 
   @if (!loadingImages) {
     <div class="images-gallery">
-      <div class="gallery-section">
-        <div class="gallery-header">
-          <h3>Fastighetsbilder ({{ photos.length }})</h3>
-          <div class="file-upload">
+      @if (activeTab === 'photos') {
+        <div class="gallery-section">
+          <div class="gallery-header">
+            <div class="file-upload">
             <input 
               type="file" 
               id="photos-upload" 
@@ -46,17 +61,18 @@
                   (click)="deleteImage(photo.path, 'photos')"
                   [disabled]="deletingImage"
                   title="Radera">
-                  <span class="material-symbols-outlined">delete</span>
+                  <mat-icon>delete</mat-icon>
                 </button>
               </div>
             }
           </div>
         }
       </div>
+      }
 
+      @if (activeTab === 'floor-plans') {
       <div class="gallery-section">
         <div class="gallery-header">
-          <h3>Planlösningar ({{ floorPlans.length }})</h3>
           <div class="file-upload">
             <input 
               type="file" 
@@ -85,13 +101,14 @@
                   (click)="deleteImage(plan.path, 'floor-plans')"
                   [disabled]="deletingImage"
                   title="Radera">
-                  <span class="material-symbols-outlined">delete</span>
+                  <mat-icon>delete</mat-icon>
                 </button>
               </div>
             }
           </div>
         }
       </div>
+      }
     </div>
   }
 </div>

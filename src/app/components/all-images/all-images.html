@@ -1,0 +1,45 @@
+<div class="gallery-container">
+  @if (isLoading) {
+    <div class="loading-container">
+      <div class="spinner"></div>
+      <p>Laddar bilder...</p>
+    </div>
+  }
+
+  @if (!isLoading) {
+    <div class="grid-view">
+      <div class="category-buttons">
+        <button 
+          class="category-btn" 
+          [class.active]="currentCategory === 'images'"
+          (click)="switchCategory('images')">
+          Bilder
+        </button>
+        <button 
+          class="category-btn" 
+          [class.active]="currentCategory === 'floor-plans'"
+          (click)="switchCategory('floor-plans')">
+          Planlösning
+        </button>
+        <button class="close-btn" (click)="closeGallery()">
+          ×
+        </button>
+      </div>
+
+      <div class="stacked-images">
+        @for (image of getCurrentImages(); track image; let i = $index) {
+          <div class="stacked-image-container">
+            <img 
+              [src]="image" 
+              [alt]="'Bild ' + (i + 1)"
+              class="stacked-image"
+              [class.floor-plan-image]="currentCategory === 'floor-plans'"
+              loading="lazy"
+              decoding="async">
+            <span class="image-number">{{ i + 1 }} / {{ getCurrentImages().length }}</span>
+          </div>
+        }
+      </div>
+    </div>
+  }
+</div>

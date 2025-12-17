@@ -1,0 +1,80 @@
+<div class="my-page-container">
+  @if (currentUser$ | async; as user) {
+    <div class="page-header">
+      <h1>Min Sida</h1>
+    </div>
+
+    <div class="user-info-card">
+      <div class="user-header">
+        @if (user.photoURL) {
+          <img [src]="user.photoURL" [alt]="user.displayName || 'User'" class="user-avatar">
+        } @else {
+          <div class="user-avatar-placeholder">
+            {{ (user.displayName || user.email || 'U')[0].toUpperCase() }}
+          </div>
+        }
+        <div class="user-details">
+          <h2>{{ user.displayName || 'Användare' }}</h2>
+          <p class="user-email">{{ user.email }}</p>
+          @if (user.role === 'admin') {
+            <span class="role-badge admin">Admin</span>
+          } @else {
+            <span class="role-badge">Användare</span>
+          }
+        </div>
+      </div>
+    </div>
+
+    <div class="content-section">
+      <h3>Mina Bokningar</h3>
+      @if (loadingBookings) {
+        <p class="loading-text">Laddar bokningar...</p>
+      } @else if (userBookings.length === 0) {
+        <p class="no-bookings">Du har inga bokningar ännu.</p>
+      } @else {
+        <div class="bookings-list">
+          @for (booking of userBookings; track booking.id) {
+            <div class="booking-card" [class]="getBookingStatus(booking)">
+              <div class="booking-header">
+                <div class="booking-dates">
+                  <mat-icon>event</mat-icon>
+                  <div>
+                    <div class="date-range">
+                      {{ booking.checkInDate | date:'d MMM yyyy':'':'sv-SE' }} - {{ booking.checkOutDate | date:'d MMM yyyy':'':'sv-SE' }}
+                    </div>
+                    <div class="nights-count">{{ booking.numberOfDays }} {{ booking.numberOfDays === 1 ? 'natt' : 'nätter' }}</div>
+                  </div>
+                </div>
+                <span class="status-badge" [class]="getBookingStatus(booking)">
+                  {{ getStatusText(getBookingStatus(booking)) }}
+                </span>
+              </div>
+              
+              <div class="booking-details">
+                <div class="detail-item">
+                  <span class="label">Totalt pris:</span>
+                  <span class="value">{{ booking.totalPrice | number:'1.0-0':'sv-SE' }} kr</span>
+                </div>
+                <div class="detail-item">
+                  <span class="label">Status:</span>
+                  <span class="value">{{ booking.payed ? 'Betald' : 'Ej betald' }}</span>
+                </div>
+                @if (booking.message) {
+                  <div class="detail-item message">
+                    <span class="label">Meddelande:</span>
+                    <span class="value">{{ booking.message }}</span>
+                  </div>
+                }
+              </div>
+            </div>
+          }
+        </div>
+      }
+    </div>
+
+    <div class="content-section">
+      <h3>Kontoinställningar</h3>
+      <p class="coming-soon">Kommer snart...</p>
+    </div>
+  }
+</div>

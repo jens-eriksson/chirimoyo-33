@@ -3,7 +3,7 @@
     background-color: var(--card-bg);
     padding: 2rem;
     border-radius: 12px;
-    box-shadow: 0 2px 8px var(--shadow);
+    box-shadow: var(--shadow-md);
     
     .section-divider {
       margin: 2rem 0 1.5rem;

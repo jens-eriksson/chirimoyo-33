@@ -124,10 +124,10 @@
             </div>
             <div class="feature-actions">
               <button class="btn-edit" (click)="editFeature(feature)">
-                 Redigera
+                <mat-icon>edit</mat-icon>
               </button>
               <button class="btn-delete" (click)="deleteFeature(feature)">
-                 Radera
+                <mat-icon>delete</mat-icon>
               </button>
             </div>
           </div>
@@ -136,3 +136,13 @@
     }
   }
 </div>
+
+<app-confirm-modal
+  [show]="showDeleteFeatureModal"
+  [title]="'Radera egenskap'"
+  [message]="'Är du säker på att du vill radera denna egenskap? Detta går inte att ångra.'"
+  [confirmText]="'Radera'"
+  [cancelText]="'Avbryt'"
+  (confirm)="onConfirmDeleteFeature()"
+  (cancel)="onCancelDeleteFeature()">
+</app-confirm-modal>
