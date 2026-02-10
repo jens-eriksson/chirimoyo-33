@@ -1,0 +1,100 @@
+<div class="admin-layout">
+  <!-- Mobile Header -->
+  <div class="mobile-header">
+    <button class="sidebar-toggle" (click)="showMobileMenu = !showMobileMenu">
+      <mat-icon>{{ showMobileMenu ? 'close' : 'menu' }}</mat-icon>
+    </button>
+    <span class="mobile-title">{{ getActiveTabLabel() }}</span>
+  </div>
+
+  <!-- Sidebar Overlay (mobile) -->
+  @if (showMobileMenu) {
+    <div class="sidebar-overlay" (click)="showMobileMenu = false"></div>
+  }
+
+  <!-- Sidebar -->
+  <aside class="admin-sidebar" [class.open]="showMobileMenu">
+    <div class="sidebar-header">
+      <mat-icon class="sidebar-logo">admin_panel_settings</mat-icon>
+      <span class="sidebar-title">Admin</span>
+    </div>
+
+    <nav class="sidebar-nav">
+      <div class="nav-group">
+        <div class="nav-group-label">Innehåll</div>
+        @for (tab of contentTabs; track tab.id) {
+          <button 
+            class="nav-item" 
+            [class.active]="activeTab === tab.id"
+            (click)="selectTab(tab.id)">
+            <mat-icon>{{ tab.icon }}</mat-icon>
+            <span>{{ tab.label }}</span>
+          </button>
+        }
+      </div>
+
+      <div class="nav-group">
+        <div class="nav-group-label">Hantering</div>
+        @for (tab of managementTabs; track tab.id) {
+          <button 
+            class="nav-item" 
+            [class.active]="activeTab === tab.id"
+            (click)="selectTab(tab.id)">
+            <mat-icon>{{ tab.icon }}</mat-icon>
+            <span>{{ tab.label }}</span>
+          </button>
+        }
+      </div>
+    </nav>
+
+    <div class="sidebar-footer">
+      @if (currentUser) {
+        <div class="sidebar-user">
+          @if (currentUser.photoURL) {
+            <img [src]="currentUser.photoURL" [alt]="currentUser.displayName || 'User'" class="sidebar-avatar">
+          } @else {
+            <div class="sidebar-avatar-placeholder">
+              {{ (currentUser.displayName || currentUser.email || 'U')[0].toUpperCase() }}
+            </div>
+          }
+          <span class="sidebar-user-name">{{ currentUser.displayName || currentUser.email }}</span>
+        </div>
+        <div class="sidebar-actions">
+          <button class="sidebar-action-btn" (click)="toggleTheme()" title="{{ isDarkMode ? 'Ljust läge' : 'Mörkt läge' }}">
+            <mat-icon>{{ isDarkMode ? 'light_mode' : 'dark_mode' }}</mat-icon>
+          </button>
+          <button class="sidebar-action-btn logout" (click)="logout()" title="Logga ut">
+            <mat-icon>logout</mat-icon>
+          </button>
+        </div>
+      }
+    </div>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="admin-content">
+    @if (activeTab === 'bookings') {
+      <app-admin-bookings></app-admin-bookings>
+    }
+
+    @if (activeTab === 'users') {
+      <app-admin-users></app-admin-users>
+    }
+
+    @if (activeTab === 'images') {
+      <app-admin-images></app-admin-images>
+    }
+
+    @if (activeTab === 'features') {
+      <app-admin-features></app-admin-features>
+    }
+
+    @if (activeTab === 'description') {
+      <app-admin-description></app-admin-description>
+    }
+
+    @if (activeTab === 'pricing') {
+      <app-admin-pricing></app-admin-pricing>
+    }
+  </main>
+</div>
